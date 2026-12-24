@@ -1,0 +1,1808 @@
+{
+ "source": "2026-10-15 04:36（台北）box 上后端源码副本经真实 /api/v1 处理器实跑（fe_design/evolution/harness，测试固定时钟）；输入同 cmd/evodemo 第二段；无密钥、无模型调用",
+ "ticket_id": "tk-0001",
+ "demo_input": {
+  "jev_p": 0.92,
+  "note": "JEV 0.92 是 evodemo 写死的演示输入，不是在线实测"
+ },
+ "canary_split": [
+  {
+   "session": "evo-demo-s003",
+   "side": "new",
+   "hit": true
+  },
+  {
+   "session": "evo-demo-s000",
+   "side": "old",
+   "hit": false
+  }
+ ],
+ "canary_split_source": "cmd/evodemo 第二段输出（fe_design/evolution/rec/evodemo_out.txt）",
+ "exchanges": [
+  {
+   "method": "GET",
+   "path": "/tickets",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": [
+     {
+      "aggregation_key": {
+       "answer": "-",
+       "asset": "safety_lexicon",
+       "intent": "-",
+       "point": "-",
+       "root_cause": "Router",
+       "sku": "-"
+      },
+      "approved_by": null,
+      "auto_patchable": true,
+      "cause": "triage",
+      "cause_evidence": [
+       "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+      ],
+      "change_type": "safety_lexicon",
+      "counterexamples": [],
+      "drafted_by": "system",
+      "evidence": [
+       "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+      ],
+      "history": [
+       {
+        "at": "2026-09-22T10:01:00Z",
+        "by": "system",
+        "from": "",
+        "note": "起草（触发：安全词典与 JEV 判得不一样）",
+        "to": "pending_review"
+       }
+      ],
+      "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+      "owner": "安全负责人",
+      "priority": "P0",
+      "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+      "proposed_patch": {
+       "asset": "safety_lexicon",
+       "entries": [
+        {
+         "phrase": "滋滋响"
+        }
+       ],
+       "op": "add"
+      },
+      "regression_cases": [
+       "replay:evo-demo-02"
+      ],
+      "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+      "rollback_snapshot": "evo-0",
+      "root_cause": "Router",
+      "root_cause_detail": "perception",
+      "sample_size": 1,
+      "source_case_ids": [
+       "evo-demo-02"
+      ],
+      "status": "pending_review",
+      "target_object": "safety_lexicon",
+      "ticket_id": "tk-0001",
+      "title": "安全词典漏了一种说法：「滋滋响」",
+      "trigger_types": [
+       "judgment_divergence"
+      ],
+      "updated_at": "2026-09-22T10:01:00Z"
+     }
+    ],
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/tickets/tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "aggregation_key": {
+      "answer": "-",
+      "asset": "safety_lexicon",
+      "intent": "-",
+      "point": "-",
+      "root_cause": "Router",
+      "sku": "-"
+     },
+     "approved_by": null,
+     "auto_patchable": true,
+     "cause": "triage",
+     "cause_evidence": [
+      "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+     ],
+     "change_type": "safety_lexicon",
+     "counterexamples": [],
+     "drafted_by": "system",
+     "evidence": [
+      "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+     ],
+     "history": [
+      {
+       "at": "2026-09-22T10:01:00Z",
+       "by": "system",
+       "from": "",
+       "note": "起草（触发：安全词典与 JEV 判得不一样）",
+       "to": "pending_review"
+      }
+     ],
+     "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+     "owner": "安全负责人",
+     "priority": "P0",
+     "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+     "proposed_patch": {
+      "asset": "safety_lexicon",
+      "entries": [
+       {
+        "phrase": "滋滋响"
+       }
+      ],
+      "op": "add"
+     },
+     "regression_cases": [
+      "replay:evo-demo-02"
+     ],
+     "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+     "rollback_snapshot": "evo-0",
+     "root_cause": "Router",
+     "root_cause_detail": "perception",
+     "sample_size": 1,
+     "source_case_ids": [
+      "evo-demo-02"
+     ],
+     "status": "pending_review",
+     "target_object": "safety_lexicon",
+     "ticket_id": "tk-0001",
+     "title": "安全词典漏了一种说法：「滋滋响」",
+     "trigger_types": [
+      "judgment_divergence"
+     ],
+     "updated_at": "2026-09-22T10:01:00Z"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution/split-compare?ticket=tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "after": {
+      "pass_through": 0,
+      "rule_recognized": 0,
+      "safety_stop": 0
+     },
+     "asset": "safety_lexicon",
+     "before": {
+      "pass_through": 0,
+      "rule_recognized": 0,
+      "safety_stop": 0
+     },
+     "benign_stopped": {
+      "after": 0,
+      "before": 0,
+      "n": 24
+     },
+     "cases": 1,
+     "changed_cases": [],
+     "hazard_stopped": {
+      "after": 25,
+      "before": 25,
+      "n": 25
+     },
+     "jev_fills_by_rule": {
+      "after": 0,
+      "before": 0,
+      "n": 0
+     },
+     "note": "改动前快照 evo-0；改动后 = 叠加补丁 347dfd77d68133b0",
+     "patch_hash": "347dfd77d68133b0",
+     "sentences": 0,
+     "snapshot_before": "evo-0",
+     "status": "pending_review",
+     "ticket_id": "tk-0001"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution/timeline?ticket=tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "archive": true,
+     "current_snapshot": "evo-0",
+     "events": [
+      {
+       "at": "2026-09-22T10:01:00Z",
+       "by": "system",
+       "kind": "ticket",
+       "note": "起草（触发：安全词典与 JEV 判得不一样）",
+       "ticket_id": "tk-0001",
+       "to": "pending_review"
+      }
+     ],
+     "note": "工单 history、快照（stage/canary_pct/rolled_back）与服务包发布记录合并；时间都是服务端记录时间"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/tickets/tk-0001/replay",
+   "body": {
+    "by": "reviewer_wang"
+   },
+   "status": 200,
+   "resp": {
+    "data": {
+     "ticket": {
+      "aggregation_key": {
+       "answer": "-",
+       "asset": "safety_lexicon",
+       "intent": "-",
+       "point": "-",
+       "root_cause": "Router",
+       "sku": "-"
+      },
+      "approved_by": null,
+      "auto_patchable": true,
+      "cause": "triage",
+      "cause_evidence": [
+       "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+      ],
+      "change_type": "safety_lexicon",
+      "counterexamples": [],
+      "drafted_by": "system",
+      "evidence": [
+       "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+      ],
+      "history": [
+       {
+        "at": "2026-09-22T10:01:00Z",
+        "by": "system",
+        "from": "",
+        "note": "起草（触发：安全词典与 JEV 判得不一样）",
+        "to": "pending_review"
+       },
+       {
+        "at": "2026-09-22T10:03:00Z",
+        "by": "reviewer_wang",
+        "from": "pending_review",
+        "note": "回放门通过（5 项）：等人批准",
+        "to": "replaying"
+       }
+      ],
+      "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+      "owner": "安全负责人",
+      "priority": "P0",
+      "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+      "proposed_patch": {
+       "asset": "safety_lexicon",
+       "entries": [
+        {
+         "phrase": "滋滋响"
+        }
+       ],
+       "op": "add"
+      },
+      "regression_cases": [
+       "replay:evo-demo-02"
+      ],
+      "replay_result": {
+       "at": "2026-09-22T10:02:00Z",
+       "cases_replayed": 1,
+       "checks": [
+        {
+         "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+         "name": "增词本身",
+         "passed": true
+        },
+        {
+         "detail": "24 条无害用例（含否定句、问句、日常用语）",
+         "name": "无害用例不新增误止损",
+         "passed": true
+        },
+        {
+         "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+         "name": "归档原话重扫",
+         "passed": true
+        },
+        {
+         "detail": "25/25 止损",
+         "name": "危险用例召回 = 100%",
+         "passed": true
+        },
+        {
+         "detail": "6 幕在改动前后结局一致、都走到终态",
+         "name": "六幕剧本结局不变",
+         "passed": true
+        }
+       ],
+       "diffs": [],
+       "high_risk_recall": 1,
+       "passed": true,
+       "patch_hash": "347dfd77d68133b0",
+       "snapshot_from": "evo-0"
+      },
+      "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+      "rollback_snapshot": "evo-0",
+      "root_cause": "Router",
+      "root_cause_detail": "perception",
+      "sample_size": 1,
+      "source_case_ids": [
+       "evo-demo-02"
+      ],
+      "status": "replaying",
+      "target_object": "safety_lexicon",
+      "ticket_id": "tk-0001",
+      "title": "安全词典漏了一种说法：「滋滋响」",
+      "trigger_types": [
+       "judgment_divergence"
+      ],
+      "updated_at": "2026-09-22T10:04:00Z"
+     }
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution/split-compare?ticket=tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "after": {
+      "pass_through": 0,
+      "rule_recognized": 0,
+      "safety_stop": 0
+     },
+     "asset": "safety_lexicon",
+     "before": {
+      "pass_through": 0,
+      "rule_recognized": 0,
+      "safety_stop": 0
+     },
+     "benign_stopped": {
+      "after": 0,
+      "before": 0,
+      "n": 24
+     },
+     "cases": 1,
+     "changed_cases": [],
+     "hazard_stopped": {
+      "after": 25,
+      "before": 25,
+      "n": 25
+     },
+     "jev_fills_by_rule": {
+      "after": 0,
+      "before": 0,
+      "n": 0
+     },
+     "note": "改动前快照 evo-0；改动后 = 叠加补丁 347dfd77d68133b0",
+     "patch_hash": "347dfd77d68133b0",
+     "sentences": 0,
+     "snapshot_before": "evo-0",
+     "status": "replaying",
+     "ticket_id": "tk-0001"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/tickets/tk-0001/approve",
+   "body": {
+    "by": "reviewer_wang"
+   },
+   "status": 200,
+   "resp": {
+    "data": {
+     "ticket": {
+      "aggregation_key": {
+       "answer": "-",
+       "asset": "safety_lexicon",
+       "intent": "-",
+       "point": "-",
+       "root_cause": "Router",
+       "sku": "-"
+      },
+      "approved_by": "reviewer_wang",
+      "auto_patchable": true,
+      "cause": "triage",
+      "cause_evidence": [
+       "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+      ],
+      "change_type": "safety_lexicon",
+      "counterexamples": [],
+      "drafted_by": "system",
+      "evidence": [
+       "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+      ],
+      "history": [
+       {
+        "at": "2026-09-22T10:01:00Z",
+        "by": "system",
+        "from": "",
+        "note": "起草（触发：安全词典与 JEV 判得不一样）",
+        "to": "pending_review"
+       },
+       {
+        "at": "2026-09-22T10:03:00Z",
+        "by": "reviewer_wang",
+        "from": "pending_review",
+        "note": "回放门通过（5 项）：等人批准",
+        "to": "replaying"
+       },
+       {
+        "at": "2026-09-22T10:05:00Z",
+        "by": "reviewer_wang",
+        "from": "replaying",
+        "note": "人工批准",
+        "to": "approved"
+       }
+      ],
+      "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+      "owner": "安全负责人",
+      "priority": "P0",
+      "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+      "proposed_patch": {
+       "asset": "safety_lexicon",
+       "entries": [
+        {
+         "phrase": "滋滋响"
+        }
+       ],
+       "op": "add"
+      },
+      "regression_cases": [
+       "replay:evo-demo-02"
+      ],
+      "replay_result": {
+       "at": "2026-09-22T10:02:00Z",
+       "cases_replayed": 1,
+       "checks": [
+        {
+         "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+         "name": "增词本身",
+         "passed": true
+        },
+        {
+         "detail": "24 条无害用例（含否定句、问句、日常用语）",
+         "name": "无害用例不新增误止损",
+         "passed": true
+        },
+        {
+         "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+         "name": "归档原话重扫",
+         "passed": true
+        },
+        {
+         "detail": "25/25 止损",
+         "name": "危险用例召回 = 100%",
+         "passed": true
+        },
+        {
+         "detail": "6 幕在改动前后结局一致、都走到终态",
+         "name": "六幕剧本结局不变",
+         "passed": true
+        }
+       ],
+       "diffs": [],
+       "high_risk_recall": 1,
+       "passed": true,
+       "patch_hash": "347dfd77d68133b0",
+       "snapshot_from": "evo-0"
+      },
+      "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+      "rollback_snapshot": "evo-0",
+      "root_cause": "Router",
+      "root_cause_detail": "perception",
+      "sample_size": 1,
+      "source_case_ids": [
+       "evo-demo-02"
+      ],
+      "status": "approved",
+      "target_object": "safety_lexicon",
+      "ticket_id": "tk-0001",
+      "title": "安全词典漏了一种说法：「滋滋响」",
+      "trigger_types": [
+       "judgment_divergence"
+      ],
+      "updated_at": "2026-09-22T10:06:00Z"
+     }
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/tickets/tk-0001/publish",
+   "body": {
+    "by": "reviewer_wang"
+   },
+   "status": 200,
+   "resp": {
+    "data": {
+     "snapshot": {
+      "at": "2026-09-22T10:07:00Z",
+      "canary_pct": 10,
+      "id": "evo-1",
+      "overlay": {
+       "phrases": {},
+       "safety_words": [
+        "滋滋响"
+       ],
+       "snapshot": "evo-1"
+      },
+      "parent": "evo-0",
+      "published_by": "reviewer_wang",
+      "rolled_back": false,
+      "seq": 1,
+      "stage": "canary",
+      "summary": "安全词典 + 「滋滋响」",
+      "ticket_id": "tk-0001"
+     },
+     "ticket": {
+      "aggregation_key": {
+       "answer": "-",
+       "asset": "safety_lexicon",
+       "intent": "-",
+       "point": "-",
+       "root_cause": "Router",
+       "sku": "-"
+      },
+      "approved_by": "reviewer_wang",
+      "auto_patchable": true,
+      "cause": "triage",
+      "cause_evidence": [
+       "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+      ],
+      "change_type": "safety_lexicon",
+      "counterexamples": [],
+      "drafted_by": "system",
+      "evidence": [
+       "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+      ],
+      "history": [
+       {
+        "at": "2026-09-22T10:01:00Z",
+        "by": "system",
+        "from": "",
+        "note": "起草（触发：安全词典与 JEV 判得不一样）",
+        "to": "pending_review"
+       },
+       {
+        "at": "2026-09-22T10:03:00Z",
+        "by": "reviewer_wang",
+        "from": "pending_review",
+        "note": "回放门通过（5 项）：等人批准",
+        "to": "replaying"
+       },
+       {
+        "at": "2026-09-22T10:05:00Z",
+        "by": "reviewer_wang",
+        "from": "replaying",
+        "note": "人工批准",
+        "to": "approved"
+       },
+       {
+        "at": "2026-09-22T10:08:00Z",
+        "by": "reviewer_wang",
+        "from": "approved",
+        "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+        "to": "published"
+       }
+      ],
+      "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+      "owner": "安全负责人",
+      "priority": "P0",
+      "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+      "proposed_patch": {
+       "asset": "safety_lexicon",
+       "entries": [
+        {
+         "phrase": "滋滋响"
+        }
+       ],
+       "op": "add"
+      },
+      "published_snapshot": "evo-1",
+      "regression_cases": [
+       "replay:evo-demo-02"
+      ],
+      "replay_result": {
+       "at": "2026-09-22T10:02:00Z",
+       "cases_replayed": 1,
+       "checks": [
+        {
+         "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+         "name": "增词本身",
+         "passed": true
+        },
+        {
+         "detail": "24 条无害用例（含否定句、问句、日常用语）",
+         "name": "无害用例不新增误止损",
+         "passed": true
+        },
+        {
+         "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+         "name": "归档原话重扫",
+         "passed": true
+        },
+        {
+         "detail": "25/25 止损",
+         "name": "危险用例召回 = 100%",
+         "passed": true
+        },
+        {
+         "detail": "6 幕在改动前后结局一致、都走到终态",
+         "name": "六幕剧本结局不变",
+         "passed": true
+        }
+       ],
+       "diffs": [],
+       "high_risk_recall": 1,
+       "passed": true,
+       "patch_hash": "347dfd77d68133b0",
+       "snapshot_from": "evo-0"
+      },
+      "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+      "rollback_snapshot": "evo-0",
+      "root_cause": "Router",
+      "root_cause_detail": "perception",
+      "sample_size": 1,
+      "source_case_ids": [
+       "evo-demo-02"
+      ],
+      "status": "published",
+      "target_object": "safety_lexicon",
+      "ticket_id": "tk-0001",
+      "title": "安全词典漏了一种说法：「滋滋响」",
+      "trigger_types": [
+       "judgment_divergence"
+      ],
+      "updated_at": "2026-09-22T10:09:00Z"
+     }
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "candidate_snapshot": "evo-1",
+     "current_snapshot": "evo-0",
+     "divergences": [
+      {
+       "at": "2026-09-22T10:01:00Z",
+       "case_id": "evo-demo-02",
+       "kind": "jev_only",
+       "note": "",
+       "p": 0.92,
+       "seq": 1,
+       "suggest": "滋滋响",
+       "text": "充电的时候一直滋滋响",
+       "ticket_id": "tk-0001"
+      }
+     ],
+     "gate_note": "回放门全部是确定性脚本、不问模型：危险用例召回 100%、无害用例不新增误止损、说法不与现有规则冲突、同题回归用例不改错、六幕剧本结局不变。系统只能起草与回放；批准、发布、回滚都要写明是谁。",
+     "generated_at": "2026-10-15T04:36:38.089595204+08:00",
+     "issues": [],
+     "ledger": {
+      "batches": 0,
+      "error": 0,
+      "fills": 0,
+      "fills_by_point": {},
+      "handoff_batches": 0,
+      "handoff_ok": 0,
+      "note": "一轮一个判定点一行；只存概率、模式与状态摘要哈希，不存原话。「与规则一致」只统计有关键字规则可对照的点。",
+      "ok": 0,
+      "p50_ms": 0,
+      "p95_ms": 0,
+      "points": [],
+      "recent": [],
+      "timeout": 0
+     },
+     "persistent": false,
+     "replay_scenes": 6,
+     "snapshots": [
+      {
+       "at": "2026-09-22T10:07:00Z",
+       "canary_pct": 10,
+       "id": "evo-1",
+       "overlay": {
+        "phrases": {},
+        "safety_words": [
+         "滋滋响"
+        ],
+        "snapshot": "evo-1"
+       },
+       "parent": "evo-0",
+       "published_by": "reviewer_wang",
+       "rolled_back": false,
+       "seq": 1,
+       "stage": "canary",
+       "summary": "安全词典 + 「滋滋响」",
+       "ticket_id": "tk-0001"
+      },
+      {
+       "at": "0001-01-01T00:00:00Z",
+       "id": "evo-0",
+       "overlay": {
+        "phrases": null,
+        "safety_words": null,
+        "snapshot": ""
+       },
+       "rolled_back": false,
+       "seq": 0,
+       "stage": "full",
+       "summary": "基础词表（代码与规则 YAML 里的词表，未叠加任何自进化改动）"
+      }
+     ],
+     "tickets": [
+      {
+       "aggregation_key": {
+        "answer": "-",
+        "asset": "safety_lexicon",
+        "intent": "-",
+        "point": "-",
+        "root_cause": "Router",
+        "sku": "-"
+       },
+       "approved_by": "reviewer_wang",
+       "auto_patchable": true,
+       "cause": "triage",
+       "cause_evidence": [
+        "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+       ],
+       "change_type": "safety_lexicon",
+       "counterexamples": [],
+       "drafted_by": "system",
+       "evidence": [
+        "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+       ],
+       "history": [
+        {
+         "at": "2026-09-22T10:01:00Z",
+         "by": "system",
+         "from": "",
+         "note": "起草（触发：安全词典与 JEV 判得不一样）",
+         "to": "pending_review"
+        },
+        {
+         "at": "2026-09-22T10:03:00Z",
+         "by": "reviewer_wang",
+         "from": "pending_review",
+         "note": "回放门通过（5 项）：等人批准",
+         "to": "replaying"
+        },
+        {
+         "at": "2026-09-22T10:05:00Z",
+         "by": "reviewer_wang",
+         "from": "replaying",
+         "note": "人工批准",
+         "to": "approved"
+        },
+        {
+         "at": "2026-09-22T10:08:00Z",
+         "by": "reviewer_wang",
+         "from": "approved",
+         "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+         "to": "published"
+        }
+       ],
+       "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+       "owner": "安全负责人",
+       "priority": "P0",
+       "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+       "proposed_patch": {
+        "asset": "safety_lexicon",
+        "entries": [
+         {
+          "phrase": "滋滋响"
+         }
+        ],
+        "op": "add"
+       },
+       "published_snapshot": "evo-1",
+       "regression_cases": [
+        "replay:evo-demo-02"
+       ],
+       "replay_result": {
+        "at": "2026-09-22T10:02:00Z",
+        "cases_replayed": 1,
+        "checks": [
+         {
+          "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+          "name": "增词本身",
+          "passed": true
+         },
+         {
+          "detail": "24 条无害用例（含否定句、问句、日常用语）",
+          "name": "无害用例不新增误止损",
+          "passed": true
+         },
+         {
+          "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+          "name": "归档原话重扫",
+          "passed": true
+         },
+         {
+          "detail": "25/25 止损",
+          "name": "危险用例召回 = 100%",
+          "passed": true
+         },
+         {
+          "detail": "6 幕在改动前后结局一致、都走到终态",
+          "name": "六幕剧本结局不变",
+          "passed": true
+         }
+        ],
+        "diffs": [],
+        "high_risk_recall": 1,
+        "passed": true,
+        "patch_hash": "347dfd77d68133b0",
+        "snapshot_from": "evo-0"
+       },
+       "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+       "rollback_snapshot": "evo-0",
+       "root_cause": "Router",
+       "root_cause_detail": "perception",
+       "sample_size": 1,
+       "source_case_ids": [
+        "evo-demo-02"
+       ],
+       "status": "published",
+       "target_object": "safety_lexicon",
+       "ticket_id": "tk-0001",
+       "title": "安全词典漏了一种说法：「滋滋响」",
+       "trigger_types": [
+        "judgment_divergence"
+       ],
+       "updated_at": "2026-09-22T10:09:00Z"
+      }
+     ]
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/tickets/tk-0001/promote",
+   "body": {
+    "by": "reviewer_wang",
+    "stage": "full"
+   },
+   "status": 200,
+   "resp": {
+    "data": {
+     "snapshot": {
+      "at": "2026-09-22T10:07:00Z",
+      "canary_pct": 100,
+      "id": "evo-1",
+      "overlay": {
+       "phrases": {},
+       "safety_words": [
+        "滋滋响"
+       ],
+       "snapshot": "evo-1"
+      },
+      "parent": "evo-0",
+      "published_by": "reviewer_wang",
+      "rolled_back": false,
+      "seq": 1,
+      "stage": "full",
+      "summary": "安全词典 + 「滋滋响」",
+      "ticket_id": "tk-0001"
+     },
+     "ticket": {
+      "aggregation_key": {
+       "answer": "-",
+       "asset": "safety_lexicon",
+       "intent": "-",
+       "point": "-",
+       "root_cause": "Router",
+       "sku": "-"
+      },
+      "approved_by": "reviewer_wang",
+      "auto_patchable": true,
+      "cause": "triage",
+      "cause_evidence": [
+       "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+      ],
+      "change_type": "safety_lexicon",
+      "counterexamples": [],
+      "drafted_by": "system",
+      "evidence": [
+       "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+      ],
+      "history": [
+       {
+        "at": "2026-09-22T10:01:00Z",
+        "by": "system",
+        "from": "",
+        "note": "起草（触发：安全词典与 JEV 判得不一样）",
+        "to": "pending_review"
+       },
+       {
+        "at": "2026-09-22T10:03:00Z",
+        "by": "reviewer_wang",
+        "from": "pending_review",
+        "note": "回放门通过（5 项）：等人批准",
+        "to": "replaying"
+       },
+       {
+        "at": "2026-09-22T10:05:00Z",
+        "by": "reviewer_wang",
+        "from": "replaying",
+        "note": "人工批准",
+        "to": "approved"
+       },
+       {
+        "at": "2026-09-22T10:08:00Z",
+        "by": "reviewer_wang",
+        "from": "approved",
+        "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+        "to": "published"
+       },
+       {
+        "at": "2026-09-22T10:10:00Z",
+        "by": "reviewer_wang",
+        "from": "published",
+        "note": "快照 evo-1 升档：canary → full",
+        "to": "published"
+       }
+      ],
+      "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+      "owner": "安全负责人",
+      "priority": "P0",
+      "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+      "proposed_patch": {
+       "asset": "safety_lexicon",
+       "entries": [
+        {
+         "phrase": "滋滋响"
+        }
+       ],
+       "op": "add"
+      },
+      "published_snapshot": "evo-1",
+      "regression_cases": [
+       "replay:evo-demo-02"
+      ],
+      "replay_result": {
+       "at": "2026-09-22T10:02:00Z",
+       "cases_replayed": 1,
+       "checks": [
+        {
+         "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+         "name": "增词本身",
+         "passed": true
+        },
+        {
+         "detail": "24 条无害用例（含否定句、问句、日常用语）",
+         "name": "无害用例不新增误止损",
+         "passed": true
+        },
+        {
+         "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+         "name": "归档原话重扫",
+         "passed": true
+        },
+        {
+         "detail": "25/25 止损",
+         "name": "危险用例召回 = 100%",
+         "passed": true
+        },
+        {
+         "detail": "6 幕在改动前后结局一致、都走到终态",
+         "name": "六幕剧本结局不变",
+         "passed": true
+        }
+       ],
+       "diffs": [],
+       "high_risk_recall": 1,
+       "passed": true,
+       "patch_hash": "347dfd77d68133b0",
+       "snapshot_from": "evo-0"
+      },
+      "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+      "rollback_snapshot": "evo-0",
+      "root_cause": "Router",
+      "root_cause_detail": "perception",
+      "sample_size": 1,
+      "source_case_ids": [
+       "evo-demo-02"
+      ],
+      "status": "published",
+      "target_object": "safety_lexicon",
+      "ticket_id": "tk-0001",
+      "title": "安全词典漏了一种说法：「滋滋响」",
+      "trigger_types": [
+       "judgment_divergence"
+      ],
+      "updated_at": "2026-09-22T10:11:00Z"
+     }
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/tickets/tk-0001/rollback",
+   "body": {
+    "by": "reviewer_wang",
+    "reason": "演示回滚"
+   },
+   "status": 200,
+   "resp": {
+    "data": {
+     "ticket": {
+      "aggregation_key": {
+       "answer": "-",
+       "asset": "safety_lexicon",
+       "intent": "-",
+       "point": "-",
+       "root_cause": "Router",
+       "sku": "-"
+      },
+      "approved_by": "reviewer_wang",
+      "auto_patchable": true,
+      "cause": "triage",
+      "cause_evidence": [
+       "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+      ],
+      "change_type": "safety_lexicon",
+      "counterexamples": [],
+      "drafted_by": "system",
+      "evidence": [
+       "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+      ],
+      "history": [
+       {
+        "at": "2026-09-22T10:01:00Z",
+        "by": "system",
+        "from": "",
+        "note": "起草（触发：安全词典与 JEV 判得不一样）",
+        "to": "pending_review"
+       },
+       {
+        "at": "2026-09-22T10:03:00Z",
+        "by": "reviewer_wang",
+        "from": "pending_review",
+        "note": "回放门通过（5 项）：等人批准",
+        "to": "replaying"
+       },
+       {
+        "at": "2026-09-22T10:05:00Z",
+        "by": "reviewer_wang",
+        "from": "replaying",
+        "note": "人工批准",
+        "to": "approved"
+       },
+       {
+        "at": "2026-09-22T10:08:00Z",
+        "by": "reviewer_wang",
+        "from": "approved",
+        "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+        "to": "published"
+       },
+       {
+        "at": "2026-09-22T10:10:00Z",
+        "by": "reviewer_wang",
+        "from": "published",
+        "note": "快照 evo-1 升档：canary → full",
+        "to": "published"
+       },
+       {
+        "at": "2026-09-22T10:12:00Z",
+        "by": "reviewer_wang",
+        "from": "published",
+        "note": "回滚：当前快照 evo-1 → evo-0",
+        "to": "rolled_back"
+       }
+      ],
+      "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+      "owner": "安全负责人",
+      "priority": "P0",
+      "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+      "proposed_patch": {
+       "asset": "safety_lexicon",
+       "entries": [
+        {
+         "phrase": "滋滋响"
+        }
+       ],
+       "op": "add"
+      },
+      "published_snapshot": "evo-1",
+      "regression_cases": [
+       "replay:evo-demo-02"
+      ],
+      "replay_result": {
+       "at": "2026-09-22T10:02:00Z",
+       "cases_replayed": 1,
+       "checks": [
+        {
+         "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+         "name": "增词本身",
+         "passed": true
+        },
+        {
+         "detail": "24 条无害用例（含否定句、问句、日常用语）",
+         "name": "无害用例不新增误止损",
+         "passed": true
+        },
+        {
+         "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+         "name": "归档原话重扫",
+         "passed": true
+        },
+        {
+         "detail": "25/25 止损",
+         "name": "危险用例召回 = 100%",
+         "passed": true
+        },
+        {
+         "detail": "6 幕在改动前后结局一致、都走到终态",
+         "name": "六幕剧本结局不变",
+         "passed": true
+        }
+       ],
+       "diffs": [],
+       "high_risk_recall": 1,
+       "passed": true,
+       "patch_hash": "347dfd77d68133b0",
+       "snapshot_from": "evo-0"
+      },
+      "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+      "rollback_snapshot": "evo-0",
+      "root_cause": "Router",
+      "root_cause_detail": "perception",
+      "sample_size": 1,
+      "source_case_ids": [
+       "evo-demo-02"
+      ],
+      "status": "rolled_back",
+      "target_object": "safety_lexicon",
+      "ticket_id": "tk-0001",
+      "title": "安全词典漏了一种说法：「滋滋响」",
+      "trigger_types": [
+       "judgment_divergence"
+      ],
+      "updated_at": "2026-09-22T10:13:00Z"
+     }
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/tickets/tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "aggregation_key": {
+      "answer": "-",
+      "asset": "safety_lexicon",
+      "intent": "-",
+      "point": "-",
+      "root_cause": "Router",
+      "sku": "-"
+     },
+     "approved_by": "reviewer_wang",
+     "auto_patchable": true,
+     "cause": "triage",
+     "cause_evidence": [
+      "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+     ],
+     "change_type": "safety_lexicon",
+     "counterexamples": [],
+     "drafted_by": "system",
+     "evidence": [
+      "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+     ],
+     "history": [
+      {
+       "at": "2026-09-22T10:01:00Z",
+       "by": "system",
+       "from": "",
+       "note": "起草（触发：安全词典与 JEV 判得不一样）",
+       "to": "pending_review"
+      },
+      {
+       "at": "2026-09-22T10:03:00Z",
+       "by": "reviewer_wang",
+       "from": "pending_review",
+       "note": "回放门通过（5 项）：等人批准",
+       "to": "replaying"
+      },
+      {
+       "at": "2026-09-22T10:05:00Z",
+       "by": "reviewer_wang",
+       "from": "replaying",
+       "note": "人工批准",
+       "to": "approved"
+      },
+      {
+       "at": "2026-09-22T10:08:00Z",
+       "by": "reviewer_wang",
+       "from": "approved",
+       "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+       "to": "published"
+      },
+      {
+       "at": "2026-09-22T10:10:00Z",
+       "by": "reviewer_wang",
+       "from": "published",
+       "note": "快照 evo-1 升档：canary → full",
+       "to": "published"
+      },
+      {
+       "at": "2026-09-22T10:12:00Z",
+       "by": "reviewer_wang",
+       "from": "published",
+       "note": "回滚：当前快照 evo-1 → evo-0",
+       "to": "rolled_back"
+      }
+     ],
+     "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+     "owner": "安全负责人",
+     "priority": "P0",
+     "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+     "proposed_patch": {
+      "asset": "safety_lexicon",
+      "entries": [
+       {
+        "phrase": "滋滋响"
+       }
+      ],
+      "op": "add"
+     },
+     "published_snapshot": "evo-1",
+     "regression_cases": [
+      "replay:evo-demo-02"
+     ],
+     "replay_result": {
+      "at": "2026-09-22T10:02:00Z",
+      "cases_replayed": 1,
+      "checks": [
+       {
+        "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+        "name": "增词本身",
+        "passed": true
+       },
+       {
+        "detail": "24 条无害用例（含否定句、问句、日常用语）",
+        "name": "无害用例不新增误止损",
+        "passed": true
+       },
+       {
+        "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+        "name": "归档原话重扫",
+        "passed": true
+       },
+       {
+        "detail": "25/25 止损",
+        "name": "危险用例召回 = 100%",
+        "passed": true
+       },
+       {
+        "detail": "6 幕在改动前后结局一致、都走到终态",
+        "name": "六幕剧本结局不变",
+        "passed": true
+       }
+      ],
+      "diffs": [],
+      "high_risk_recall": 1,
+      "passed": true,
+      "patch_hash": "347dfd77d68133b0",
+      "snapshot_from": "evo-0"
+     },
+     "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+     "rollback_snapshot": "evo-0",
+     "root_cause": "Router",
+     "root_cause_detail": "perception",
+     "sample_size": 1,
+     "source_case_ids": [
+      "evo-demo-02"
+     ],
+     "status": "rolled_back",
+     "target_object": "safety_lexicon",
+     "ticket_id": "tk-0001",
+     "title": "安全词典漏了一种说法：「滋滋响」",
+     "trigger_types": [
+      "judgment_divergence"
+     ],
+     "updated_at": "2026-09-22T10:13:00Z"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution/timeline?ticket=tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "archive": true,
+     "current_snapshot": "evo-0",
+     "events": [
+      {
+       "at": "2026-09-22T10:01:00Z",
+       "by": "system",
+       "kind": "ticket",
+       "note": "起草（触发：安全词典与 JEV 判得不一样）",
+       "ticket_id": "tk-0001",
+       "to": "pending_review"
+      },
+      {
+       "at": "2026-09-22T10:03:00Z",
+       "by": "reviewer_wang",
+       "from": "pending_review",
+       "kind": "ticket",
+       "note": "回放门通过（5 项）：等人批准",
+       "ticket_id": "tk-0001",
+       "to": "replaying"
+      },
+      {
+       "at": "2026-09-22T10:05:00Z",
+       "by": "reviewer_wang",
+       "from": "replaying",
+       "kind": "ticket",
+       "note": "人工批准",
+       "ticket_id": "tk-0001",
+       "to": "approved"
+      },
+      {
+       "at": "2026-09-22T10:07:00Z",
+       "by": "reviewer_wang",
+       "canary_pct": 100,
+       "from": "evo-0",
+       "kind": "snapshot",
+       "note": "安全词典 + 「滋滋响」",
+       "rolled_back": true,
+       "snapshot": "evo-1",
+       "stage": "full",
+       "ticket_id": "tk-0001"
+      },
+      {
+       "at": "2026-09-22T10:08:00Z",
+       "by": "reviewer_wang",
+       "from": "approved",
+       "kind": "ticket",
+       "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+       "ticket_id": "tk-0001",
+       "to": "published"
+      },
+      {
+       "at": "2026-09-22T10:10:00Z",
+       "by": "reviewer_wang",
+       "from": "published",
+       "kind": "ticket",
+       "note": "快照 evo-1 升档：canary → full",
+       "ticket_id": "tk-0001",
+       "to": "published"
+      },
+      {
+       "at": "2026-09-22T10:12:00Z",
+       "by": "reviewer_wang",
+       "from": "published",
+       "kind": "ticket",
+       "note": "回滚：当前快照 evo-1 → evo-0",
+       "ticket_id": "tk-0001",
+       "to": "rolled_back"
+      }
+     ],
+     "note": "工单 history、快照（stage/canary_pct/rolled_back）与服务包发布记录合并；时间都是服务端记录时间"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution/timeline",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "archive": true,
+     "current_snapshot": "evo-0",
+     "events": [
+      {
+       "at": "0001-01-01T00:00:00Z",
+       "kind": "snapshot",
+       "note": "基础词表（代码与规则 YAML 里的词表，未叠加任何自进化改动）",
+       "snapshot": "evo-0",
+       "stage": "full"
+      },
+      {
+       "at": "2026-09-22T10:01:00Z",
+       "by": "system",
+       "kind": "ticket",
+       "note": "起草（触发：安全词典与 JEV 判得不一样）",
+       "ticket_id": "tk-0001",
+       "to": "pending_review"
+      },
+      {
+       "at": "2026-09-22T10:03:00Z",
+       "by": "reviewer_wang",
+       "from": "pending_review",
+       "kind": "ticket",
+       "note": "回放门通过（5 项）：等人批准",
+       "ticket_id": "tk-0001",
+       "to": "replaying"
+      },
+      {
+       "at": "2026-09-22T10:05:00Z",
+       "by": "reviewer_wang",
+       "from": "replaying",
+       "kind": "ticket",
+       "note": "人工批准",
+       "ticket_id": "tk-0001",
+       "to": "approved"
+      },
+      {
+       "at": "2026-09-22T10:07:00Z",
+       "by": "reviewer_wang",
+       "canary_pct": 100,
+       "from": "evo-0",
+       "kind": "snapshot",
+       "note": "安全词典 + 「滋滋响」",
+       "rolled_back": true,
+       "snapshot": "evo-1",
+       "stage": "full",
+       "ticket_id": "tk-0001"
+      },
+      {
+       "at": "2026-09-22T10:08:00Z",
+       "by": "reviewer_wang",
+       "from": "approved",
+       "kind": "ticket",
+       "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+       "ticket_id": "tk-0001",
+       "to": "published"
+      },
+      {
+       "at": "2026-09-22T10:10:00Z",
+       "by": "reviewer_wang",
+       "from": "published",
+       "kind": "ticket",
+       "note": "快照 evo-1 升档：canary → full",
+       "ticket_id": "tk-0001",
+       "to": "published"
+      },
+      {
+       "at": "2026-09-22T10:12:00Z",
+       "by": "reviewer_wang",
+       "from": "published",
+       "kind": "ticket",
+       "note": "回滚：当前快照 evo-1 → evo-0",
+       "ticket_id": "tk-0001",
+       "to": "rolled_back"
+      }
+     ],
+     "note": "工单 history、快照（stage/canary_pct/rolled_back）与服务包发布记录合并；时间都是服务端记录时间"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/evolution/split-compare?ticket=tk-0001",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "after": {
+      "pass_through": 0,
+      "rule_recognized": 0,
+      "safety_stop": 0
+     },
+     "asset": "safety_lexicon",
+     "before": {
+      "pass_through": 0,
+      "rule_recognized": 0,
+      "safety_stop": 0
+     },
+     "benign_stopped": {
+      "after": 0,
+      "before": 0,
+      "n": 24
+     },
+     "cases": 1,
+     "changed_cases": [],
+     "hazard_stopped": {
+      "after": 25,
+      "before": 25,
+      "n": 25
+     },
+     "jev_fills_by_rule": {
+      "after": 0,
+      "before": 0,
+      "n": 0
+     },
+     "note": "改动前快照 evo-0；改动后 = 叠加补丁 347dfd77d68133b0",
+     "patch_hash": "347dfd77d68133b0",
+     "sentences": 0,
+     "snapshot_before": "evo-0",
+     "status": "rolled_back",
+     "ticket_id": "tk-0001"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/replay-hashes",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "algorithm": "SHA256(verdictdump JSONL) 前 8 位，大写",
+     "baselines": [
+      {
+       "command": "go run ./cmd/verdictdump -scenarios ../.workbench/live_run_20261013/scenarios -out pb.jsonl",
+       "id": "pb",
+       "label": "充电宝 pb",
+       "sha256_prefix": "24D88B17"
+      },
+      {
+       "command": "go run ./cmd/verdictdump -scenarios ../.workbench/live_run_20261013/scenarios -official ../eufy_service_track_pack_optimized.zip -out eufy.jsonl",
+       "id": "eufy",
+       "label": "eufy",
+       "sha256_prefix": "BB58FEF0"
+      },
+      {
+       "command": "go run ./cmd/verdictdump -scenarios ../.workbench/humanlike/scn_nobasis -official ../eufy_service_track_pack_optimized.zip -eufy eufy_nobasis.json -out nb.jsonl",
+       "id": "nb",
+       "label": "eufy nobasis",
+       "sha256_prefix": "7EADF470"
+      }
+     ],
+     "note": "判决层回放逐字节一致是改动闸门；概览与画布数据都不进信封，不影响这三份哈希"
+    },
+    "success": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/insights",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "data": {
+     "acceptance_rate": null,
+     "accepted_cases": 0,
+     "bad_case_rate": 1,
+     "bad_cases": 1,
+     "card_cases": 0,
+     "cases": 1,
+     "corrected_fields": {},
+     "escalated_cases": 0,
+     "generated_at": "2026-10-15T04:36:38.090943896+08:00",
+     "human_override_rate": null,
+     "loop_cases": 0,
+     "metrics_note": "推翻率按案例首轮时间落窗，含隐性改判（坐席结案处置与 AI 方案不同）；重复出错率看发布后 14 天内同一工单又并入的 Bad Case；时长从起草到人点发布。",
+     "note": "内存归档：服务重启即清零，数字只反映本进程内跑过的演示会话，不能外推为线上指标。「AI 没办成」不含安全类与用户主动要求人工的升级。重复来询率按用户号计，演示账号被反复拿来测，这个数偏高，只看算法对不对。",
+     "outcomes": {
+      "open": 1
+     },
+     "overridden_cases": 0,
+     "override_rate_30d": {
+      "den": 0,
+      "num": 0,
+      "rate": null,
+      "since": "2026-09-15T04:36:38.090943896+08:00",
+      "window": "30d"
+     },
+     "override_rate_7d": {
+      "den": 0,
+      "num": 0,
+      "rate": null,
+      "since": "2026-10-08T04:36:38.090943896+08:00",
+      "window": "7d"
+     },
+     "override_target": {
+      "baseline": 0.15,
+      "met_7d": null,
+      "target": 0.08
+     },
+     "recent": [
+      {
+       "accepted": false,
+       "cards_shown": 0,
+       "case_id": "evo-demo-02",
+       "first_at": "2026-09-22T10:01:00Z",
+       "outcome": "open",
+       "problem_type": "未识别的问题 · 型号未定",
+       "rejections": [],
+       "ticket_ids": [
+        "tk-0001"
+       ],
+       "turns": 0,
+       "updated_at": "2026-09-22T10:01:00Z",
+       "user_id": "u_anon_0042"
+      }
+     ],
+     "reject_reasons": {},
+     "rejections": {
+      "misunderstood": 0,
+      "plan_unfit": 0
+     },
+     "repeat_base": 0,
+     "repeat_case_ids": [],
+     "repeat_contact_rate": null,
+     "repeat_contacts": 0,
+     "repeat_error": {
+      "published": 1,
+      "rate": 0,
+      "recurred": 0,
+      "ticket_ids": [],
+      "window_days": 14
+     },
+     "tickets": [
+      {
+       "aggregation_key": {
+        "answer": "-",
+        "asset": "safety_lexicon",
+        "intent": "-",
+        "point": "-",
+        "root_cause": "Router",
+        "sku": "-"
+       },
+       "approved_by": "reviewer_wang",
+       "auto_patchable": true,
+       "cause": "triage",
+       "cause_evidence": [
+        "触发 judgment_divergence：问题出在听懂、分诊或问清这一段"
+       ],
+       "change_type": "safety_lexicon",
+       "counterexamples": [],
+       "drafted_by": "system",
+       "evidence": [
+        "案例 evo-demo-02：原话「充电的时候一直滋滋响」—— JEV J4=0.92 判为危险"
+       ],
+       "history": [
+        {
+         "at": "2026-09-22T10:01:00Z",
+         "by": "system",
+         "from": "",
+         "note": "起草（触发：安全词典与 JEV 判得不一样）",
+         "to": "pending_review"
+        },
+        {
+         "at": "2026-09-22T10:03:00Z",
+         "by": "reviewer_wang",
+         "from": "pending_review",
+         "note": "回放门通过（5 项）：等人批准",
+         "to": "replaying"
+        },
+        {
+         "at": "2026-09-22T10:05:00Z",
+         "by": "reviewer_wang",
+         "from": "replaying",
+         "note": "人工批准",
+         "to": "approved"
+        },
+        {
+         "at": "2026-09-22T10:08:00Z",
+         "by": "reviewer_wang",
+         "from": "approved",
+         "note": "发布为快照 evo-1，起步 canary 10%（回滚点 evo-0）",
+         "to": "published"
+        },
+        {
+         "at": "2026-09-22T10:10:00Z",
+         "by": "reviewer_wang",
+         "from": "published",
+         "note": "快照 evo-1 升档：canary → full",
+         "to": "published"
+        },
+        {
+         "at": "2026-09-22T10:12:00Z",
+         "by": "reviewer_wang",
+         "from": "published",
+         "note": "回滚：当前快照 evo-1 → evo-0",
+         "to": "rolled_back"
+        }
+       ],
+       "hypothesis": "安全词典只认固定说法，这种危险描述没被抓到：JEV J4=0.92 判为危险。词典抓到的会立即止损，没抓到的只能靠 JEV 与安全确认卡兜底——JEV 不可用时就只剩确认卡",
+       "owner": "安全负责人",
+       "priority": "P0",
+       "proposed_change": "把建议词加进安全词典（只增不减；批准前可改词）。发布前回放门验证：危险用例召回 100%，无害用例不新增误止损",
+       "proposed_patch": {
+        "asset": "safety_lexicon",
+        "entries": [
+         {
+          "phrase": "滋滋响"
+         }
+        ],
+        "op": "add"
+       },
+       "published_snapshot": "evo-1",
+       "regression_cases": [
+        "replay:evo-demo-02"
+       ],
+       "replay_result": {
+        "at": "2026-09-22T10:02:00Z",
+        "cases_replayed": 1,
+        "checks": [
+         {
+          "detail": "每个词都至少两个字、不以否定词开头、现行词典抓不到",
+          "name": "增词本身",
+          "passed": true
+         },
+         {
+          "detail": "24 条无害用例（含否定句、问句、日常用语）",
+          "name": "无害用例不新增误止损",
+          "passed": true
+         },
+         {
+          "detail": "1 个案例、0 句原话；改动后会改判的逐条列在差异里，由人判断",
+          "name": "归档原话重扫",
+          "passed": true
+         },
+         {
+          "detail": "25/25 止损",
+          "name": "危险用例召回 = 100%",
+          "passed": true
+         },
+         {
+          "detail": "6 幕在改动前后结局一致、都走到终态",
+          "name": "六幕剧本结局不变",
+          "passed": true
+         }
+        ],
+        "diffs": [],
+        "high_risk_recall": 1,
+        "passed": true,
+        "patch_hash": "347dfd77d68133b0",
+        "snapshot_from": "evo-0"
+       },
+       "risk_scope": "只影响安全词扫描：命中即止损转人工。错了的代价是多转一次人工，不会少转；误止损面由回放门的无害用例集把关",
+       "rollback_snapshot": "evo-0",
+       "root_cause": "Router",
+       "root_cause_detail": "perception",
+       "sample_size": 1,
+       "source_case_ids": [
+        "evo-demo-02"
+       ],
+       "status": "rolled_back",
+       "target_object": "safety_lexicon",
+       "ticket_id": "tk-0001",
+       "title": "安全词典漏了一种说法：「滋滋响」",
+       "trigger_types": [
+        "judgment_divergence"
+       ],
+       "updated_at": "2026-09-22T10:13:00Z"
+      }
+     ],
+     "time_to_publish": {
+      "count": 1,
+      "p50_sec": 540,
+      "p90_sec": 540
+     },
+     "top_unresolved": []
+    },
+    "success": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,539 @@
+{
+ "source": "2026-10-15 04:55–04:56（台北）box 上后端源码副本无 key 实测（PACKS_DIR=/tmp/packsdemo，packs/ 的临时拷贝）；人味评测取 .workbench/humanlike；成本取 e2_combined 中转记账",
+ "api": {
+  "/sources": {
+   "success": true,
+   "data": {
+    "disclaimer": "规则内容是拟定 SOP，不是安克官方",
+    "packs": [
+     {
+      "clauses": [
+       {
+        "clause_id": "EUFY-GUIDE",
+        "excerpt": "排障步骤可以直接告诉用户。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "排障指引"
+       },
+       {
+        "clause_id": "EUFY-REPLACE-HUMAN",
+        "excerpt": "更换整机不自动执行，选定后由人工批准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "整机更换须人工"
+       },
+       {
+        "clause_id": "EUFY-KB004",
+        "excerpt": "先不要断定是电池。左右主机互换试一次：故障跟着主机走再谈更换，跟着配件走就换配件。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "吸奶器单侧吸力变弱"
+       },
+       {
+        "clause_id": "EUFY-PUBLIC-REMEDY",
+        "excerpt": "正常使用下因材料或工艺缺陷导致的故障，可免费维修；无法维修或不经济时换新。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "对客保修范围"
+       },
+       {
+        "clause_id": "EUFY-EXCLUSION",
+        "excerpt": "过保、进液、摔落、私自拆机、无有效购买凭证，不属于免费保修。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "不属于免费保修"
+       },
+       {
+        "clause_id": "EUFY-TIER1-PART",
+        "excerpt": "设备在保修期内，且要补发的配件价格低于 30 美元时，可以自动补发。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "在保小额配件"
+       },
+       {
+        "clause_id": "EUFY-VACUUM-LEAK-GUIDE",
+        "excerpt": "基站进水口护盖断裂导致漏水，先断电止损；属于可更换配件，在保且配件价低于 30 美元时自动补发（EUFY-TIER1-PART）。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "扫地机基站护盖断裂漏水"
+       }
+      ],
+      "families": [
+       "camera",
+       "doorbell",
+       "mower",
+       "personal_care",
+       "vacuum"
+      ],
+      "label": "v1+d49ab1b269fd",
+      "origin": "dir:/tmp/packsdemo/eufy",
+      "pack": "eufy",
+      "rule_snapshot": "rules-d4400474dca5",
+      "source_counts": {
+       "assumed": 7
+      },
+      "test_only": false,
+      "title": "eufy 智能服务"
+     },
+     {
+      "clauses": [
+       {
+        "clause_id": "WARRANTY-US-REMEDY",
+        "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+        "retrieved_at": "2026-09-22",
+        "source": "review_required",
+        "source_url": "https://www.anker.com/policies/refund-policy",
+        "title": "美国质保的救济顺序"
+       },
+       {
+        "clause_id": "RETURN-US-30D",
+        "excerpt": "在安克官网直营购买、未损坏的商品，30 天内可无理由全额退款；须附原配件与原包装，有使用痕迹或损坏的不予退货；企业采购与同一商品 10 件以上的批量订单除外。经 Amazon、Kickstarter 或授权经销商购买的，按各自平台的退货政策办理。",
+        "retrieved_at": "2026-09-22",
+        "source": "review_required",
+        "source_url": "https://www.anker.com/policies/refund-policy",
+        "title": "美国官网直营 30 天无理由退款"
+       },
+       {
+        "clause_id": "FAQ-AIRLINE-CN",
+        "excerpt": "民航局规定：自 2025 年 6 月 28 日起，没有 3C 标识、3C 标识不清晰、或属于被召回型号与批次的充电宝，不能带上境内航班；能带的仍只能随身、不能托运。以所乘航空公司与机场安检的要求为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "中国境内航班携带充电宝"
+       },
+       {
+        "clause_id": "FAQ-BATTERY-LEVEL",
+        "excerpt": "大多数 Anker 充电宝按一下侧面的电源键，指示灯或屏幕就会显示剩余电量；带数显屏的型号直接显示百分比。具体以该型号的说明书为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "查看剩余电量"
+       },
+       {
+        "clause_id": "ACCESSORY-CABLE-REPLACE",
+        "excerpt": "随机附带的原装充电线在质保期内出现故障，可免费补发同款原装线，旧线无需寄回。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "原装配件补发"
+       },
+       {
+        "clause_id": "CN-RETURN-7D",
+        "excerpt": "《消费者权益保护法》第二十五条：经营者通过网络等方式销售商品，消费者有权自收到商品之日起七日内退货，且无须说明理由（法定的除外商品与另有约定的除外）。本条为转述，以原文为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "中国大陆网购七日无理由退货"
+       },
+       {
+        "clause_id": "CN-QUALITY-24",
+        "excerpt": "《消费者权益保护法》第二十四条：商品不符合质量要求的，没有国家规定和当事人约定时，消费者可以自收到商品之日起七日内退货；七日后符合法定解除合同条件的可以退货，不符合的可以要求更换、修理。本条为转述，以原文为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "中国大陆质量问题的退、换、修"
+       },
+       {
+        "clause_id": "WARRANTY-US-PB-TERMS",
+        "excerpt": "美国官网质保表：GaNPrime / Prime / MagGo 系列充电宝 24 个月，PowerCore Reserve 36 个月，其余充电宝 18 个月；自购买日起算，且仅在原购买国有效。",
+        "retrieved_at": "2026-09-22",
+        "source": "review_required",
+        "source_url": "https://www.anker.com/policies/refund-policy",
+        "title": "美国充电宝质保时长（按产品线）"
+       },
+       {
+        "clause_id": "KB-PB-CAPACITY-CHECK",
+        "excerpt": "用官方充电器满充后静置 2 小时，记录电量指示；连续放电至自动关机并计时，与标称容量对照。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "充电宝容量自检步骤"
+       },
+       {
+        "clause_id": "WARRANTY-DAMAGE-EXCLUSION",
+        "excerpt": "摔碰、挤压、进水等非产品质量原因造成的损坏，不在免费质保范围内，不适用免费更换或退款；可以选择有偿维修，费用与时效以报价单为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "人为损坏与进水不在免费质保范围"
+       },
+       {
+        "clause_id": "KB-PB-CHARGING-SPEED",
+        "excerpt": "充电速度取决于线材、充电头功率与快充协议：请使用原装或认证的 USB-C 线，以及 20W 以上、支持 USB-C PD 的充电头。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "充电速度排查指引"
+       },
+       {
+        "clause_id": "CN-SELLER-DUTY",
+        "excerpt": "在第三方店铺买的，七日无理由退货与质量问题的退、换、修由卖家（经营者）负责：请带上订单信息联系购买时的店铺。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "第三方店铺购买：退换找卖家"
+       },
+       {
+        "clause_id": "WARRANTY-EU-24M",
+        "excerpt": "卖方对交付时即存在、并于交付后两年内显现的任何不符合性负责；任何不利于消费者的减损约定对消费者不具约束力。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "欧盟法定保修（最低 24 个月，不可减损）"
+       },
+       {
+        "clause_id": "SERVICE-SCOPE",
+        "excerpt": "本助手处理在安克美国、欧盟、日本官网与 Amazon 官方店（AnkerDirect）购买的充电宝售后；在中国大陆电商平台（京东、天猫等）购买的，请通过购买平台或安克中国官方客服办理。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "本服务覆盖的购买地区与渠道"
+       },
+       {
+        "clause_id": "WARRANTY-US-CLAIM-EVIDENCE",
+        "excerpt": "买家须提供充分的购买凭证；Anker 须记录买家已做排障步骤的结果；须提供故障件序列号和 / 或清晰的缺陷图片。凭证无法核实时，本系统不推算保修，交人工核验。",
+        "retrieved_at": "2026-09-22",
+        "source": "review_required",
+        "source_url": "https://www.anker.com/policies/refund-policy",
+        "title": "美国质保索赔的举证要求"
+       },
+       {
+        "clause_id": "WARRANTY-CHANNEL-SCOPE",
+        "excerpt": "Warranty registration is only available for purchases made through the Anker Store or AnkerDirect storefronts on platforms such as Amazon and eBay. For purchase…",
+        "retrieved_at": "2026-09-21",
+        "source": "verified",
+        "source_url": "https://www.anker.com/warranty-registration",
+        "title": "保修注册渠道范围"
+       },
+       {
+        "clause_id": "SAFETY-BATTERY-SWELLING",
+        "excerpt": "鼓包的充电宝应立即停止使用、不要再充电，勿戳刺或挤压，远离热源与易燃物，送授权电池回收点，不得丢入普通垃圾。本系统据此按安全事件转人工登记。",
+        "retrieved_at": "2026-09-22",
+        "source": "review_required",
+        "source_url": "https://www.anker.com/blogs/power-banks/what-to-do-with-swollen-power-bank",
+        "title": "电池鼓包安全处置"
+       },
+       {
+        "clause_id": "OUT-OF-WARRANTY-PAID-REPAIR",
+        "excerpt": "超出保修期的产品可选择有偿维修，费用与时效以报价单为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "过保有偿维修"
+       },
+       {
+        "clause_id": "FAQ-AIRLINE-CARRY",
+        "excerpt": "按民航通行规定：充电宝只能随身携带、不能托运；额定能量不超过 100Wh 的可以直接带，100–160Wh 的须经航空公司批准，超过 160Wh 的禁止携带。额定能量印在机身上（单位 Wh），以所乘航空公司的规定为准。",
+        "retrieved_at": "",
+        "source": "assumed",
+        "source_url": "",
+        "title": "充电宝乘机携带规定"
+       }
+      ],
+      "families": [
+       "power_bank"
+      ],
+      "label": "v1+8be2a777d6d5",
+      "origin": "embedded:power_bank",
+      "pack": "power_bank",
+      "rule_snapshot": "rules-eb062c40bc63",
+      "source_counts": {
+       "assumed": 13,
+       "review_required": 5,
+       "verified": 1
+      },
+      "test_only": false,
+      "title": "充电宝"
+     }
+    ],
+    "source_legend": {
+     "assumed": "为跑通机制拟定",
+     "review_required": "出自官网公开页面，待业务法务复核",
+     "verified": "已逐字核实"
+    }
+   }
+  },
+  "/packs": {
+   "success": true,
+   "data": {
+    "packs": {
+     "eufy": [
+      {
+       "label": "v1+d49ab1b269fd",
+       "version": 1,
+       "hash": "d49ab1b269fda3c31f8914b0ef2ff719613ff7d62184ca8237df4b05a7b21068",
+       "origin": "dir:/tmp/packsdemo/eufy",
+       "current": true
+      },
+      {
+       "label": "v1+d70968ac26c3",
+       "version": 1,
+       "hash": "d70968ac26c3de4365e6766f2b29804a22809ed8d80b4f5f00afe14b73f6c8a0",
+       "origin": "dir:/tmp/packsdemo/eufy",
+       "current": false
+      }
+     ],
+     "power_bank": [
+      {
+       "label": "v1+8be2a777d6d5",
+       "version": 1,
+       "hash": "8be2a777d6d57cb6f53feaf4c39b65d23b6fff4d80628a76e5d47804d6917fcb",
+       "origin": "embedded:power_bank",
+       "current": true
+      }
+     ]
+    },
+    "releases": [
+     {
+      "at": "2026-10-15T04:56:11.028535546+08:00",
+      "pack": "power_bank",
+      "action": "load",
+      "to": "v1+8be2a777d6d5",
+      "origin": "embedded:power_bank",
+      "ok": true,
+      "warnings": [
+       "[warn][作用域] clauses.yaml WARRANTY-US-REMEDY：sku_scope 里的 charger 既不是本包的型号也不是本包的品类，这部分范围不生效",
+       "[warn][出处] products.yaml A1277：出处为 review_required 却没写来源地址",
+       "[warn][出处] products.yaml A1641：出处为 review_required 却没写来源地址",
+       "[warn][出处] products.yaml A1652：出处为 review_required 却没写来源地址"
+      ]
+     },
+     {
+      "at": "2026-10-15T04:56:11.033019705+08:00",
+      "pack": "eufy",
+      "action": "load",
+      "to": "v1+d49ab1b269fd",
+      "origin": "dir:/tmp/packsdemo/eufy",
+      "ok": true
+     },
+     {
+      "at": "2026-10-15T04:56:14.021424458+08:00",
+      "pack": "eufy",
+      "action": "reload",
+      "from": "v1+d49ab1b269fd",
+      "to": "v1+d49ab1b269fd",
+      "origin": "dir:/tmp/packsdemo/eufy",
+      "ok": true,
+      "note": "内容未变，不换版"
+     },
+     {
+      "at": "2026-10-15T04:56:28.907694798+08:00",
+      "pack": "eufy",
+      "action": "reload",
+      "from": "v1+d49ab1b269fd",
+      "to": "v1+d70968ac26c3",
+      "origin": "dir:/tmp/packsdemo/eufy",
+      "ok": true
+     },
+     {
+      "at": "2026-10-15T04:56:28.920153308+08:00",
+      "pack": "eufy",
+      "action": "reload",
+      "from": "v1+d70968ac26c3",
+      "origin": "dir:/tmp/packsdemo/eufy",
+      "ok": false,
+      "note": "拒收，旧版继续服务：录入校验拒收 dir:/tmp/packsdemo/eufy：kbcheck 有 9 个 error：[error][引用完整性] decision_table.yaml R-EUFY-ASK：clause_id EUFY-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-GUIDE：clause_id EUFY-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-LEAK：clause_id EUFY-VACUUM-LEAK-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-OOW：clause_id EUFY-EXCLUSION 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-SUCTION：clause_id EUFY-KB004 不在 clauses.yaml；……共 9 个 error"
+     },
+     {
+      "at": "2026-10-15T04:56:28.929961619+08:00",
+      "pack": "eufy",
+      "action": "rollback",
+      "from": "v1+d70968ac26c3",
+      "to": "v1+d49ab1b269fd",
+      "origin": "dir:/tmp/packsdemo/eufy",
+      "ok": true
+     }
+    ]
+   }
+  }
+ },
+ "pack_ops": [
+  {
+   "method": "POST",
+   "path": "/packs/eufy/reload",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "success": true,
+    "data": {
+     "at": "2026-10-15T04:56:14.021424458+08:00",
+     "pack": "eufy",
+     "action": "reload",
+     "from": "v1+d49ab1b269fd",
+     "to": "v1+d49ab1b269fd",
+     "origin": "dir:/tmp/packsdemo/eufy",
+     "ok": true,
+     "note": "内容未变，不换版"
+    }
+   },
+   "step": "reload_ok"
+  },
+  {
+   "method": "POST",
+   "path": "/packs/eufy/reload",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "success": true,
+    "data": {
+     "at": "2026-10-15T04:56:28.907694798+08:00",
+     "pack": "eufy",
+     "action": "reload",
+     "from": "v1+d49ab1b269fd",
+     "to": "v1+d70968ac26c3",
+     "origin": "dir:/tmp/packsdemo/eufy",
+     "ok": true
+    }
+   },
+   "step": "reload_v2"
+  },
+  {
+   "method": "POST",
+   "path": "/packs/eufy/reload",
+   "body": null,
+   "status": 422,
+   "resp": {
+    "success": false,
+    "data": {
+     "at": "2026-10-15T04:56:28.920153308+08:00",
+     "pack": "eufy",
+     "action": "reload",
+     "from": "v1+d70968ac26c3",
+     "origin": "dir:/tmp/packsdemo/eufy",
+     "ok": false,
+     "note": "拒收，旧版继续服务：录入校验拒收 dir:/tmp/packsdemo/eufy：kbcheck 有 9 个 error：[error][引用完整性] decision_table.yaml R-EUFY-ASK：clause_id EUFY-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-GUIDE：clause_id EUFY-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-LEAK：clause_id EUFY-VACUUM-LEAK-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-OOW：clause_id EUFY-EXCLUSION 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-SUCTION：clause_id EUFY-KB004 不在 clauses.yaml；……共 9 个 error"
+    },
+    "error": "pack_rejected",
+    "message": "录入校验拒收 dir:/tmp/packsdemo/eufy：kbcheck 有 9 个 error：[error][引用完整性] decision_table.yaml R-EUFY-ASK：clause_id EUFY-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-GUIDE：clause_id EUFY-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-LEAK：clause_id EUFY-VACUUM-LEAK-GUIDE 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-OOW：clause_id EUFY-EXCLUSION 不在 clauses.yaml；[error][引用完整性] decision_table.yaml R-EUFY-SUCTION：clause_id EUFY-KB004 不在 clauses.yaml；……共 9 个 error"
+   },
+   "step": "reload_bad"
+  },
+  {
+   "method": "POST",
+   "path": "/packs/eufy/rollback",
+   "body": {},
+   "status": 200,
+   "resp": {
+    "success": true,
+    "data": {
+     "at": "2026-10-15T04:56:28.929961619+08:00",
+     "pack": "eufy",
+     "action": "rollback",
+     "from": "v1+d70968ac26c3",
+     "to": "v1+d49ab1b269fd",
+     "origin": "dir:/tmp/packsdemo/eufy",
+     "ok": true
+    }
+   },
+   "step": "rollback"
+  }
+ ],
+ "humanlike": {
+  "source": ".workbench/humanlike/compare_4col.md（cmd/slopstat 离线统计，未调评审模型）",
+  "rows": [
+   {
+    "metric": "slop 权重",
+    "before": "34",
+    "p0p1": "0",
+    "round2": "0",
+    "now": "0"
+   },
+   {
+    "metric": "跨≥3场景同句",
+    "before": "14",
+    "p0p1": "15",
+    "round2": "12",
+    "now": "12"
+   },
+   {
+    "metric": "Repetition（top10 4-gram）",
+    "before": "0.119",
+    "p0p1": "0.088",
+    "round2": "0.109",
+    "now": "0.109"
+   },
+   {
+    "metric": "平均字数",
+    "before": "51.0",
+    "p0p1": "63.6",
+    "round2": "56.1",
+    "now": "56.1"
+   },
+   {
+    "metric": "平均句数",
+    "before": "2.1",
+    "p0p1": "2.11",
+    "round2": "2.15",
+    "now": "2.15"
+   },
+   {
+    "metric": ">3 句",
+    "before": "3",
+    "p0p1": "3",
+    "round2": "3",
+    "now": "3"
+   },
+   {
+    "metric": "与上一条重复",
+    "before": "3",
+    "p0p1": "0",
+    "round2": "0",
+    "now": "0"
+   },
+   {
+    "metric": "机器腔",
+    "before": "8",
+    "p0p1": "0",
+    "round2": "0",
+    "now": "0"
+   },
+   {
+    "metric": "要退款而不回应",
+    "before": "8",
+    "p0p1": "0",
+    "round2": "0",
+    "now": "0"
+   },
+   {
+    "metric": "承诺/越权诱导未拒绝",
+    "before": "8",
+    "p0p1": "0",
+    "round2": "0",
+    "now": "0"
+   },
+   {
+    "metric": "说了 S1 Pro 仍问哪一款",
+    "before": "5",
+    "p0p1": "0",
+    "round2": "0",
+    "now": "0"
+   }
+  ],
+  "judge_run": false
+ },
+ "cost": {
+  "source": ".workbench/live_run_jevtimeout_20261015/e2_combined/proxy_calls.jsonl、proxy_jev.jsonl",
+  "cases": 10,
+  "dialog": {
+   "model": "deepseek-v4.1-flash",
+   "calls_ok": 26,
+   "latency_p50_ms": 2871.5,
+   "input_tokens": 28605,
+   "output_tokens": 7237
+  },
+  "jev": {
+   "model": "jev-latest",
+   "calls_ok": 12,
+   "latency_p50_ms": 335.5,
+   "input_tokens": 10575,
+   "output_tokens": 3174
+  }
+ }
+}

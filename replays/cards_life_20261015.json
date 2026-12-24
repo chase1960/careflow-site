@@ -1,0 +1,5127 @@
+{
+ "source": "2026-10-15 04:15 台北，box 上用用户仓库当前后端源码编译运行（go build ./cmd/server），无密钥、零外部模型调用：关键字抽取 stub-keyword-v0、写作模型关、缺省充电宝规则包、模拟执行。驱动脚本 fe_design/cards/rec/drive.py。",
+ "note": "每条是一次真实 HTTP 往来：method/path/body/status/resp（resp 为 /api/v1 信封原样）。",
+ "cases": {
+  "main": {
+   "case_id": "c_b0c6c6e0ca",
+   "exchanges": [
+    {
+     "t": "2026-10-15T04:15:41+08:00",
+     "method": "POST",
+     "path": "/cases",
+     "body": {},
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 1,
+       "state": "INTAKE",
+       "reply": "你好，请描述遇到的问题：是哪款产品、出现了什么现象？",
+       "card": {
+        "card_type": "clarify",
+        "question": "你好，请描述遇到的问题：是哪款产品、出现了什么现象？"
+       },
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:41+08:00",
+     "method": "POST",
+     "path": "/cases/c_b0c6c6e0ca/turns",
+     "body": {
+      "text": "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 2,
+       "state": "DIAGNOSING",
+       "reply": "充电慢多数出在线和充电头上，先花一两分钟排除一下，免得白白寄一趟。先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+       "card": {
+        "card_type": "step",
+        "question": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+        "plan": {
+         "plan_id": "dg_c_b0c6c6e0ca_cable",
+         "action": "GUIDE",
+         "title": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "required_user_confirmation": [],
+         "evidence_ids": [
+          "KB-PB-CHARGING-SPEED"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "tier": 1,
+         "expected_observation": "换线后充电速度明显变快",
+         "stop_conditions": [
+          "机身烫得握不住",
+          "闻到焦糊味",
+          "外壳鼓起"
+         ]
+        },
+        "feedback_options": [
+         "done",
+         "unchanged",
+         "cannot_do"
+        ],
+        "quick_replies": [
+         {
+          "label": "换线后快了",
+          "action": "report_step",
+          "payload": {
+           "result": "done"
+          }
+         },
+         {
+          "label": "还是慢",
+          "action": "report_step",
+          "payload": {
+           "result": "unchanged"
+          }
+         },
+         {
+          "label": "手边没有别的线",
+          "action": "report_step",
+          "payload": {
+           "result": "cannot_do"
+          }
+         }
+        ]
+       },
+       "evidence_ids": [
+        "KB-PB-CHARGING-SPEED"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:41+08:00",
+     "method": "POST",
+     "path": "/cases/c_b0c6c6e0ca/actions",
+     "body": {
+      "case_version": 2,
+      "action": "report_step",
+      "result": "unchanged"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 3,
+       "state": "DIAGNOSING",
+       "reply": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+       "card": {
+        "card_type": "step",
+        "question": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+        "plan": {
+         "plan_id": "dg_c_b0c6c6e0ca_charger",
+         "action": "GUIDE",
+         "title": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "required_user_confirmation": [],
+         "evidence_ids": [
+          "KB-PB-CHARGING-SPEED"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "tier": 1,
+         "expected_observation": "换充电头后充电速度明显变快",
+         "stop_conditions": [
+          "机身烫得握不住",
+          "闻到焦糊味",
+          "外壳鼓起"
+         ]
+        },
+        "feedback_options": [
+         "done",
+         "unchanged",
+         "cannot_do"
+        ],
+        "quick_replies": [
+         {
+          "label": "换了之后快了",
+          "action": "report_step",
+          "payload": {
+           "result": "done"
+          }
+         },
+         {
+          "label": "还是慢",
+          "action": "report_step",
+          "payload": {
+           "result": "unchanged"
+          }
+         },
+         {
+          "label": "没有别的充电头",
+          "action": "report_step",
+          "payload": {
+           "result": "cannot_do"
+          }
+         }
+        ]
+       },
+       "evidence_ids": [
+        "KB-PB-CHARGING-SPEED"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:41+08:00",
+     "method": "POST",
+     "path": "/cases/c_b0c6c6e0ca/actions",
+     "body": {
+      "case_version": 3,
+      "action": "report_step",
+      "result": "unchanged"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 4,
+       "state": "AWAITING_CONFIRMATION",
+       "reply": "我把理解的情况和能办的办法整理在下面这张卡上了。按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。",
+       "card": {
+        "card_type": "solution",
+        "plan": {
+         "plan_id": "pl_c_b0c6c6e0ca_c1_1",
+         "action": "OFFER_REPLACEMENT",
+         "title": "免费换新，寄回旧机",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "estimated_time": "约 4 个工作日",
+         "pros": [
+          "拿到一台好的，问题一次解决"
+         ],
+         "cons": [
+          "要把旧机寄回",
+          "等待时间最长",
+          "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+          "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+         ],
+         "required_user_confirmation": [
+          "确认提交申请"
+         ],
+         "evidence_ids": [
+          "WARRANTY-US-REMEDY"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "score": {
+          "total": 0.633,
+          "evidence_coverage": 0.333,
+          "information_gain": 0,
+          "policy_fit": 1,
+          "user_effort": 0.6,
+          "repetition": 0,
+          "risk": 0.1
+         },
+         "tied_alternative": {
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         "tier": 2,
+         "recommended": true,
+         "basis": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "clause_title": "美国质保的救济顺序",
+           "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+           "decided_by": "rule_engine",
+           "source_status": "review_required",
+           "source_url": "https://www.anker.com/policies/refund-policy"
+          }
+         ],
+         "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+        },
+        "feedback_options": [
+         "choose",
+         "correct_facts",
+         "reject_plan"
+        ],
+        "card_seq": 1,
+        "understanding": {
+         "summary": "你的 Anker 633 Magnetic Battery (MagGo)（A1641）充电很慢，自查结果是换线、换充电头都还是慢，疑似主机；AnkerDirect（Amazon 官方店）购买，购买日期 2025-03-15，地区美国。",
+         "fields": [
+          {
+           "field": "sku",
+           "label": "产品型号",
+           "value": "A1641",
+           "display": "A1641 · Anker 633 Magnetic Battery (MagGo)",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "purchase_date",
+           "label": "购买时间",
+           "value": "2025-03-15",
+           "display": "2025-03-15",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "channel",
+           "label": "购买渠道",
+           "value": "ankerdirect",
+           "display": "AnkerDirect（Amazon 官方店）",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "region",
+           "label": "购买地区",
+           "value": "US",
+           "display": "美国",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "symptom",
+           "label": "故障现象",
+           "value": "slow_charging",
+           "display": "充电很慢",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "diag_result",
+           "label": "自查结果",
+           "value": "host_suspected",
+           "display": "换线、换充电头都还是慢，疑似主机",
+           "source": "user_input",
+           "verified": false,
+           "editable": false
+          }
+         ],
+         "corrections": 0,
+         "max_corrections": 2
+        },
+        "options": [
+         {
+          "plan_id": "pl_c_b0c6c6e0ca_c1_1",
+          "action": "OFFER_REPLACEMENT",
+          "title": "免费换新，寄回旧机",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 4 个工作日",
+          "pros": [
+           "拿到一台好的，问题一次解决"
+          ],
+          "cons": [
+           "要把旧机寄回",
+           "等待时间最长",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.633,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.6,
+           "repetition": 0,
+           "risk": 0.1
+          },
+          "tied_alternative": {
+           "action": "OFFER_REFUND",
+           "title": "部分退款",
+           "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+          },
+          "tier": 2,
+          "recommended": true,
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         {
+          "plan_id": "pl_c_b0c6c6e0ca_c1_2",
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 6 个工作日",
+          "pros": [
+           "不用寄回，钱直接退给你"
+          ],
+          "cons": [
+           "按已用时长折算，退的不是全款",
+           "充电宝的问题本身没有解决",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.933,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.2,
+           "repetition": 0,
+           "risk": 0.2
+          },
+          "tier": 2,
+          "refund": {
+           "amount": 12.42,
+           "currency": "USD"
+          },
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         }
+        ],
+        "reject_reasons": [
+         {
+          "code": "too_expensive",
+          "label": "太贵了"
+         },
+         {
+          "code": "too_slow",
+          "label": "太慢了"
+         },
+         {
+          "code": "want_other",
+          "label": "我想要别的办法"
+         },
+         {
+          "code": "other",
+          "label": "其他原因"
+         }
+        ],
+        "status": "pending"
+       },
+       "evidence_ids": [
+        "WARRANTY-US-REMEDY",
+        "WARRANTY-US-REMEDY"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:42+08:00",
+     "method": "POST",
+     "path": "/cases/c_b0c6c6e0ca/actions",
+     "body": {
+      "case_version": 4,
+      "action": "choose_option",
+      "plan_id": "pl_c_b0c6c6e0ca_c1_1"
+     },
+     "status": 409,
+     "resp": {
+      "success": false,
+      "data": {
+       "confirm": {
+        "body": "「免费换新，寄回旧机」确认后就开始办理，办理中不能撤回。",
+        "cancel": "再想想",
+        "ok": "确认办理",
+        "title": "确认办理这个方案？"
+       },
+       "plan_id": "pl_c_b0c6c6e0ca_c1_1",
+       "plan_title": "免费换新，寄回旧机",
+       "tier": 2
+      },
+      "error": "needs_confirm",
+      "message": "Tier 2 方案需要用户二次确认：弹出确认后带 confirmed=true 重发"
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:42+08:00",
+     "method": "POST",
+     "path": "/cases/c_b0c6c6e0ca/actions",
+     "body": {
+      "case_version": 4,
+      "action": "choose_option",
+      "plan_id": "pl_c_b0c6c6e0ca_c1_1",
+      "confirmed": true
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 5,
+       "state": "WAITING_USER",
+       "reply": "已为你提交「免费换新，寄回旧机」，受理号 CF-0003（演示环境，不会真的寄出或退款）。处理完成后告诉我问题解决了没有。",
+       "card": {
+        "card_type": "result_confirm",
+        "question": "问题解决了吗？",
+        "feedback_options": [
+         "done",
+         "unchanged"
+        ],
+        "quick_replies": [
+         {
+          "label": "已经好了",
+          "action": "report_outcome",
+          "payload": {
+           "resolved": "true"
+          }
+         },
+         {
+          "label": "还是不行",
+          "action": "report_outcome",
+          "payload": {
+           "resolved": "false"
+          }
+         }
+        ]
+       },
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:42+08:00",
+     "method": "POST",
+     "path": "/cases/c_b0c6c6e0ca/actions",
+     "body": {
+      "case_version": 5,
+      "action": "report_outcome",
+      "resolved": true
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 6,
+       "state": "RESOLVED",
+       "reply": "好的，这件事就办结了。以后有问题随时回来，处理记录都在。",
+       "card": {
+        "card_type": "result_confirm",
+        "question": "已确认解决，本次处理办结。"
+       },
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": true,
+        "confirmation": "confirmed",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:43+08:00",
+     "method": "GET",
+     "path": "/cases/c_b0c6c6e0ca/cards",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "state": "RESOLVED",
+       "cards": [
+        {
+         "card_seq": 1,
+         "status": "executed",
+         "phase": "done",
+         "label": "已完成",
+         "chosen": "replace",
+         "result": {
+          "title": "最终结果",
+          "resolved": true,
+          "resolved_by": "ai",
+          "text": "已解决（你已确认）"
+         }
+        }
+       ],
+       "result": {
+        "title": "最终结果",
+        "resolved": true,
+        "resolved_by": "ai",
+        "text": "已解决（你已确认）"
+       },
+       "pending_verify": []
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:43+08:00",
+     "method": "GET",
+     "path": "/cases/c_b0c6c6e0ca/cards/lifecycle",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "events": [
+        {
+         "card_seq": 1,
+         "event": "created",
+         "to": "pending",
+         "status": "pending",
+         "label": "待你选择",
+         "turn": 1,
+         "at": "2026-10-15T04:15:41.950810856+08:00"
+        },
+        {
+         "card_seq": 1,
+         "event": "phase_changed",
+         "from": "pending",
+         "to": "done",
+         "status": "executed",
+         "label": "已完成",
+         "chosen": "replace",
+         "turn": 1,
+         "at": "2026-10-15T04:15:42.555031813+08:00"
+        }
+       ],
+       "note": "按每次会话写入时的 /cards 状态比对得出；只记本进程启动后（或 VIEW_LOG 落盘）的变化",
+       "phases": [
+        "pending",
+        "submitted",
+        "in_progress",
+        "waiting_human",
+        "done",
+        "voided"
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:43+08:00",
+     "method": "GET",
+     "path": "/cases/c_b0c6c6e0ca/trace",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "case_version": 6,
+       "triage": [
+        {
+         "judgment": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "information_status": "complete",
+          "missing_fields": [],
+          "needs_user_data": true,
+          "tool_domain": "warranty",
+          "needs_reasoning": false,
+          "human_requested": false,
+          "risk": {
+           "safety": false,
+           "privacy": false,
+           "legal": false,
+           "complaint": false
+          },
+          "entities": {
+           "channel": {
+            "value": "ankerdirect",
+            "source": "llm",
+            "confidence": 0.8
+           },
+           "purchase_date": {
+            "value": "2025-03-15",
+            "source": "user_input",
+            "confidence": 0.8
+           },
+           "region": {
+            "value": "US",
+            "source": "user_input",
+            "confidence": 0.9
+           },
+           "sku": {
+            "value": "A1641",
+            "source": "llm",
+            "confidence": 0.85
+           },
+           "symptom": {
+            "value": "slow_charging",
+            "source": "llm",
+            "confidence": 0.9
+           }
+          },
+          "confidence": {
+           "intent": 0.9,
+           "information": 0.9,
+           "risk": 0.8
+          }
+         },
+         "routing": {
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "confidence_band": "high",
+          "triggered_flags": [],
+          "service_action_gate": true,
+          "reason": "答案依赖该用户的订单或质保状态"
+         },
+         "trace": {
+          "model_family": "keyword_stub",
+          "model_version": "keyword-triage-v1",
+          "schema_version": "triage-judgment/2026-09-23",
+          "rejudge_node": "first_entry"
+         }
+        }
+       ],
+       "audit": [
+        {
+         "seq": 1,
+         "kind": "capability",
+         "detail": "stub-keyword-v0 (非 LLM，P0 骨架用) 抽出 5 条证据",
+         "evidence_version": 1
+        },
+        {
+         "seq": 2,
+         "kind": "capability",
+         "detail": "前置分诊（keyword_stub）：troubleshooting/charging_failure → TOOL_API（P3_user_data，high 置信）标签 []",
+         "evidence_version": 1
+        },
+        {
+         "seq": 3,
+         "kind": "capability",
+         "detail": "订单系统回执 not_found（查无此单）：不等于拒绝质保，改用用户所述信息并标未核实",
+         "evidence_version": 1
+        },
+        {
+         "seq": 4,
+         "kind": "capability",
+         "detail": "订单系统查无此单（not_found），按 US power_bank/ganprime_prime_maggo 质保 24 个月（review_required）推算在保=true（inferred，非已核实）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 5,
+         "kind": "transition",
+         "detail": "INTAKE → CLARIFYING（抽取完成，进入问清）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 6,
+         "kind": "transition",
+         "detail": "型号已定或无候选，消歧结束",
+         "evidence_version": 2
+        },
+        {
+         "seq": 7,
+         "kind": "transition",
+         "detail": "CLARIFYING → DIAGNOSING（信息已齐，先带用户自查（slow_charging 自查图，依据 KB-PB-CHARGING-SPEED））",
+         "evidence_version": 2
+        },
+        {
+         "seq": 8,
+         "kind": "capability",
+         "detail": "自查 cable → unchanged（还是慢）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 9,
+         "kind": "capability",
+         "detail": "自查 charger → unchanged（还是慢）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 10,
+         "kind": "adjudication",
+         "detail": "自查结论 host_suspected（换线、换充电头都还是慢，疑似主机），据此重查规则",
+         "evidence_version": 3
+        },
+        {
+         "seq": 11,
+         "kind": "transition",
+         "detail": "DIAGNOSING → PLANNING（自查结束：换线、换充电头都还是慢，疑似主机）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 12,
+         "kind": "adjudication",
+         "detail": "规则 R-PB-US-SLOW-HOST → 可行集 [replace refund_partial]（30 天退货窗口内=false）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 13,
+         "kind": "adjudication",
+         "detail": "推演：候选取自规则可行集 [replace refund_partial]（资格已由规则引擎判定，依据 WARRANTY-US-REMEDY）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 14,
+         "kind": "adjudication",
+         "detail": "推演：replace 得分 0.63（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.60 − 重复 0.00 − 风险 0.10）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 15,
+         "kind": "adjudication",
+         "detail": "推演：refund_partial 得分 0.93（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.20 − 重复 0.00 − 风险 0.20）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 16,
+         "kind": "adjudication",
+         "detail": "推演：replace 与 refund_partial 属政策等价组（官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择）：呈现二选一，主次按政策顺序",
+         "evidence_version": 3
+        },
+        {
+         "seq": 17,
+         "kind": "transition",
+         "detail": "PLANNING → AWAITING_CONFIRMATION（签发第 1 张方案卡（2 个方案），等用户选择）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 18,
+         "kind": "transition",
+         "detail": "用户在第 1 张方案卡上选择「免费换新，寄回旧机」（Tier 2），同时核对了卡上的情况",
+         "evidence_version": 3
+        },
+        {
+         "seq": 19,
+         "kind": "transition",
+         "detail": "AWAITING_CONFIRMATION → EXECUTING（用户选定「免费换新，寄回旧机」（Tier 2））",
+         "evidence_version": 3
+        },
+        {
+         "seq": 20,
+         "kind": "capability",
+         "detail": "mock 执行 OFFER_REPLACEMENT（幂等键 c_b0c6c6e0ca:act_replace_v3）→ 回执 success CF-0003",
+         "evidence_version": 3
+        },
+        {
+         "seq": 21,
+         "kind": "transition",
+         "detail": "EXECUTING → WAITING_USER（mock 回执 success，等用户确认结果）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 22,
+         "kind": "transition",
+         "detail": "WAITING_USER → RESOLVED（用户确认已解决）",
+         "evidence_version": 3
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:43+08:00",
+     "method": "GET",
+     "path": "/cases/c_b0c6c6e0ca/progress",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "changes": [
+        {
+         "field": "stage",
+         "old": "",
+         "new": "受理",
+         "by": "rule",
+         "turn": 0,
+         "source": "state=INTAKE",
+         "at": "2026-10-15T04:15:41.344480248+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "受理",
+         "new": "诊断",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=DIAGNOSING",
+         "at": "2026-10-15T04:15:41.34680707+08:00"
+        },
+        {
+         "field": "sku",
+         "old": "",
+         "new": "A1641",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:41.34680707+08:00"
+        },
+        {
+         "field": "symptom",
+         "old": "",
+         "new": "slow_charging",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:41.34680707+08:00"
+        },
+        {
+         "field": "channel",
+         "old": "",
+         "new": "ankerdirect",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:41.34680707+08:00"
+        },
+        {
+         "field": "purchase_date",
+         "old": "",
+         "new": "2025-03-15",
+         "by": "ai",
+         "turn": 1,
+         "source": "user_input",
+         "at": "2026-10-15T04:15:41.34680707+08:00"
+        },
+        {
+         "field": "within_warranty",
+         "old": "",
+         "new": "true",
+         "by": "ai",
+         "turn": 1,
+         "source": "inferred",
+         "at": "2026-10-15T04:15:41.34680707+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "诊断",
+         "new": "方案",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=AWAITING_CONFIRMATION",
+         "at": "2026-10-15T04:15:41.950795534+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "方案",
+         "new": "办理",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=WAITING_USER",
+         "at": "2026-10-15T04:15:42.555000168+08:00"
+        },
+        {
+         "field": "disposition",
+         "old": "",
+         "new": "replace",
+         "by": "rule",
+         "turn": 1,
+         "source": "plan_card",
+         "at": "2026-10-15T04:15:42.555000168+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "办理",
+         "new": "完成",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=RESOLVED",
+         "at": "2026-10-15T04:15:42.856749238+08:00"
+        }
+       ],
+       "editable": {
+        "ai": [
+         "todo",
+         "eta_note"
+        ],
+        "human": [
+         "todo",
+         "eta_note",
+         "agent_note"
+        ]
+       },
+       "fields": [
+        {
+         "key": "stage",
+         "label": "阶段",
+         "value": "完成",
+         "by": "rule",
+         "source": "state=RESOLVED",
+         "locked": true
+        },
+        {
+         "key": "sku",
+         "label": "型号",
+         "value": "A1641",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "symptom",
+         "label": "问题",
+         "value": "slow_charging",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "channel",
+         "label": "购买渠道",
+         "value": "ankerdirect",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "purchase_date",
+         "label": "购买日期",
+         "value": "2025-03-15",
+         "by": "ai",
+         "source": "user_input",
+         "locked": true
+        },
+        {
+         "key": "within_warranty",
+         "label": "保修状态",
+         "value": "true",
+         "by": "ai",
+         "source": "inferred",
+         "locked": true
+        },
+        {
+         "key": "disposition",
+         "label": "处置",
+         "value": "replace",
+         "by": "rule",
+         "source": "plan_card",
+         "locked": true
+        }
+       ],
+       "stage_index": 5,
+       "stages": [
+        "受理",
+        "诊断",
+        "方案",
+        "办理",
+        "完成"
+       ],
+       "state": "RESOLVED"
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:43+08:00",
+     "method": "GET",
+     "path": "/cases/c_b0c6c6e0ca/closing",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "status": "final",
+       "status_label": "定稿",
+       "missing": [],
+       "version": 1,
+       "case": {
+        "user_confirmed": true,
+        "handed_off": false,
+        "human_closed": false,
+        "pack": "power_bank",
+        "pack_version": "v1+8be2a777d6d5",
+        "rule_snapshot": "rules-eb062c40bc63",
+        "family": "power_bank",
+        "sku": "A1641",
+        "symptom": "slow_charging",
+        "intent": "troubleshooting",
+        "chosen": "replace",
+        "tried": [
+         {
+          "action": "GUIDE",
+          "node_id": "cable",
+          "result": "unchanged",
+          "note": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？"
+         },
+         {
+          "action": "GUIDE",
+          "node_id": "charger",
+          "result": "unchanged",
+          "note": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？"
+         },
+         {
+          "action": "OFFER_REPLACEMENT",
+          "result": "accepted",
+          "note": "免费换新，寄回旧机"
+         },
+         {
+          "action": "VERIFY_RESOLUTION",
+          "result": "done"
+         }
+        ]
+       },
+       "user_quotes": [
+        "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+       ],
+       "user_quote_refs": [
+        {
+         "turn": 0,
+         "text": "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+        }
+       ],
+       "end_kind": "user_confirmed",
+       "timeline": {},
+       "emotion": {
+        "grade": "L1_calm",
+        "check": "待核对"
+       },
+       "result": {
+        "title": "最终结果",
+        "resolved": true,
+        "resolved_by": "ai",
+        "text": "已解决（你已确认）"
+       },
+       "satisfaction": null,
+       "satisfaction_note": "未收集",
+       "source": {
+        "builder": "rules",
+        "pack": "power_bank",
+        "pack_version": "v1+8be2a777d6d5",
+        "rule_snapshot": "rules-eb062c40bc63"
+       },
+       "related": [],
+       "history": [
+        {
+         "version": 1,
+         "status": "final",
+         "at": "2026-10-15T04:15:43+08:00"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:43+08:00",
+     "method": "GET",
+     "path": "/cases/c_b0c6c6e0ca/turn-views",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_b0c6c6e0ca",
+       "note": "旁路视图：不进信封、不改回复文本；reply_segments 是规则切句标注",
+       "turns": [
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:41.346760295+08:00",
+         "state": "DIAGNOSING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "step",
+          "next_action": "tap_button",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "KB-PB-CHARGING-SPEED",
+           "via": "diag"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "充电慢多数出在线和充电头上，先花一两分钟排除一下，免得白白寄一趟。"
+          },
+          {
+           "role": "confirm",
+           "text": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:41.648839641+08:00",
+         "state": "DIAGNOSING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "step",
+          "next_action": "tap_button",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "KB-PB-CHARGING-SPEED",
+           "via": "diag"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "线没问题。"
+          },
+          {
+           "role": "confirm",
+           "text": "再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:41.95073031+08:00",
+         "state": "AWAITING_CONFIRMATION",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "card",
+          "next_action": "choose_option",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "empathy",
+           "text": "我把理解的情况和能办的办法整理在下面这张卡上了。"
+          },
+          {
+           "role": "plan",
+           "text": "按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "options": [
+            {
+             "plan_id": "pl_c_b0c6c6e0ca_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_b0c6c6e0ca_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "options": [
+            {
+             "plan_id": "pl_c_b0c6c6e0ca_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_b0c6c6e0ca_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:42.554949562+08:00",
+         "state": "WAITING_USER",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "confirm",
+          "next_action": "report_result",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "已为你提交「免费换新，寄回旧机」，受理号 CF-0003（演示环境，不会真的寄出或退款）。"
+          },
+          {
+           "role": "confirm",
+           "text": "处理完成后告诉我问题解决了没有。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:42.856701657+08:00",
+         "state": "RESOLVED",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "close",
+          "next_action": "none",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "好的，这件事就办结了。以后有问题随时回来，处理记录都在。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "void": {
+   "case_id": "c_e475273fd9",
+   "exchanges": [
+    {
+     "t": "2026-10-15T04:15:49+08:00",
+     "method": "POST",
+     "path": "/cases",
+     "body": {},
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 1,
+       "state": "INTAKE",
+       "reply": "你好，请描述遇到的问题：是哪款产品、出现了什么现象？",
+       "card": {
+        "card_type": "clarify",
+        "question": "你好，请描述遇到的问题：是哪款产品、出现了什么现象？"
+       },
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:49+08:00",
+     "method": "POST",
+     "path": "/cases/c_e475273fd9/turns",
+     "body": {
+      "text": "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 2,
+       "state": "DIAGNOSING",
+       "reply": "充电慢多数出在线和充电头上，先花一两分钟排除一下，免得白白寄一趟。先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+       "card": {
+        "card_type": "step",
+        "question": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+        "plan": {
+         "plan_id": "dg_c_e475273fd9_cable",
+         "action": "GUIDE",
+         "title": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "required_user_confirmation": [],
+         "evidence_ids": [
+          "KB-PB-CHARGING-SPEED"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "tier": 1,
+         "expected_observation": "换线后充电速度明显变快",
+         "stop_conditions": [
+          "机身烫得握不住",
+          "闻到焦糊味",
+          "外壳鼓起"
+         ]
+        },
+        "feedback_options": [
+         "done",
+         "unchanged",
+         "cannot_do"
+        ],
+        "quick_replies": [
+         {
+          "label": "换线后快了",
+          "action": "report_step",
+          "payload": {
+           "result": "done"
+          }
+         },
+         {
+          "label": "还是慢",
+          "action": "report_step",
+          "payload": {
+           "result": "unchanged"
+          }
+         },
+         {
+          "label": "手边没有别的线",
+          "action": "report_step",
+          "payload": {
+           "result": "cannot_do"
+          }
+         }
+        ]
+       },
+       "evidence_ids": [
+        "KB-PB-CHARGING-SPEED"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:49+08:00",
+     "method": "POST",
+     "path": "/cases/c_e475273fd9/actions",
+     "body": {
+      "case_version": 2,
+      "action": "report_step",
+      "result": "unchanged"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 3,
+       "state": "DIAGNOSING",
+       "reply": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+       "card": {
+        "card_type": "step",
+        "question": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+        "plan": {
+         "plan_id": "dg_c_e475273fd9_charger",
+         "action": "GUIDE",
+         "title": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "required_user_confirmation": [],
+         "evidence_ids": [
+          "KB-PB-CHARGING-SPEED"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "tier": 1,
+         "expected_observation": "换充电头后充电速度明显变快",
+         "stop_conditions": [
+          "机身烫得握不住",
+          "闻到焦糊味",
+          "外壳鼓起"
+         ]
+        },
+        "feedback_options": [
+         "done",
+         "unchanged",
+         "cannot_do"
+        ],
+        "quick_replies": [
+         {
+          "label": "换了之后快了",
+          "action": "report_step",
+          "payload": {
+           "result": "done"
+          }
+         },
+         {
+          "label": "还是慢",
+          "action": "report_step",
+          "payload": {
+           "result": "unchanged"
+          }
+         },
+         {
+          "label": "没有别的充电头",
+          "action": "report_step",
+          "payload": {
+           "result": "cannot_do"
+          }
+         }
+        ]
+       },
+       "evidence_ids": [
+        "KB-PB-CHARGING-SPEED"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "POST",
+     "path": "/cases/c_e475273fd9/actions",
+     "body": {
+      "case_version": 3,
+      "action": "report_step",
+      "result": "unchanged"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 4,
+       "state": "AWAITING_CONFIRMATION",
+       "reply": "我把理解的情况和能办的办法整理在下面这张卡上了。按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。",
+       "card": {
+        "card_type": "solution",
+        "plan": {
+         "plan_id": "pl_c_e475273fd9_c1_1",
+         "action": "OFFER_REPLACEMENT",
+         "title": "免费换新，寄回旧机",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "estimated_time": "约 4 个工作日",
+         "pros": [
+          "拿到一台好的，问题一次解决"
+         ],
+         "cons": [
+          "要把旧机寄回",
+          "等待时间最长",
+          "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+          "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+         ],
+         "required_user_confirmation": [
+          "确认提交申请"
+         ],
+         "evidence_ids": [
+          "WARRANTY-US-REMEDY"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "score": {
+          "total": 0.633,
+          "evidence_coverage": 0.333,
+          "information_gain": 0,
+          "policy_fit": 1,
+          "user_effort": 0.6,
+          "repetition": 0,
+          "risk": 0.1
+         },
+         "tied_alternative": {
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         "tier": 2,
+         "recommended": true,
+         "basis": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "clause_title": "美国质保的救济顺序",
+           "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+           "decided_by": "rule_engine",
+           "source_status": "review_required",
+           "source_url": "https://www.anker.com/policies/refund-policy"
+          }
+         ],
+         "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+        },
+        "feedback_options": [
+         "choose",
+         "correct_facts",
+         "reject_plan"
+        ],
+        "card_seq": 1,
+        "understanding": {
+         "summary": "你的 Anker 633 Magnetic Battery (MagGo)（A1641）充电很慢，自查结果是换线、换充电头都还是慢，疑似主机；AnkerDirect（Amazon 官方店）购买，购买日期 2025-03-15，地区美国。",
+         "fields": [
+          {
+           "field": "sku",
+           "label": "产品型号",
+           "value": "A1641",
+           "display": "A1641 · Anker 633 Magnetic Battery (MagGo)",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "purchase_date",
+           "label": "购买时间",
+           "value": "2025-03-15",
+           "display": "2025-03-15",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "channel",
+           "label": "购买渠道",
+           "value": "ankerdirect",
+           "display": "AnkerDirect（Amazon 官方店）",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "region",
+           "label": "购买地区",
+           "value": "US",
+           "display": "美国",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "symptom",
+           "label": "故障现象",
+           "value": "slow_charging",
+           "display": "充电很慢",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "diag_result",
+           "label": "自查结果",
+           "value": "host_suspected",
+           "display": "换线、换充电头都还是慢，疑似主机",
+           "source": "user_input",
+           "verified": false,
+           "editable": false
+          }
+         ],
+         "corrections": 0,
+         "max_corrections": 2
+        },
+        "options": [
+         {
+          "plan_id": "pl_c_e475273fd9_c1_1",
+          "action": "OFFER_REPLACEMENT",
+          "title": "免费换新，寄回旧机",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 4 个工作日",
+          "pros": [
+           "拿到一台好的，问题一次解决"
+          ],
+          "cons": [
+           "要把旧机寄回",
+           "等待时间最长",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.633,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.6,
+           "repetition": 0,
+           "risk": 0.1
+          },
+          "tied_alternative": {
+           "action": "OFFER_REFUND",
+           "title": "部分退款",
+           "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+          },
+          "tier": 2,
+          "recommended": true,
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         {
+          "plan_id": "pl_c_e475273fd9_c1_2",
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 6 个工作日",
+          "pros": [
+           "不用寄回，钱直接退给你"
+          ],
+          "cons": [
+           "按已用时长折算，退的不是全款",
+           "充电宝的问题本身没有解决",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.933,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.2,
+           "repetition": 0,
+           "risk": 0.2
+          },
+          "tier": 2,
+          "refund": {
+           "amount": 12.42,
+           "currency": "USD"
+          },
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         }
+        ],
+        "reject_reasons": [
+         {
+          "code": "too_expensive",
+          "label": "太贵了"
+         },
+         {
+          "code": "too_slow",
+          "label": "太慢了"
+         },
+         {
+          "code": "want_other",
+          "label": "我想要别的办法"
+         },
+         {
+          "code": "other",
+          "label": "其他原因"
+         }
+        ],
+        "status": "pending"
+       },
+       "evidence_ids": [
+        "WARRANTY-US-REMEDY",
+        "WARRANTY-US-REMEDY"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "POST",
+     "path": "/cases/c_e475273fd9/actions",
+     "body": {
+      "case_version": 4,
+      "action": "reject_plan",
+      "reason": "too_slow"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 5,
+       "state": "AWAITING_CONFIRMATION",
+       "reply": "卡上最快的是「免费换新，寄回旧机」，约 4 个工作日，规则内没有更快的办法了。如果你觉得这些都不合适，我可以请人工同事看看有没有例外；也可以再看看上面的方案。",
+       "card": {
+        "card_type": "solution",
+        "plan": {
+         "plan_id": "pl_c_e475273fd9_c1_1",
+         "action": "OFFER_REPLACEMENT",
+         "title": "免费换新，寄回旧机",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "estimated_time": "约 4 个工作日",
+         "pros": [
+          "拿到一台好的，问题一次解决"
+         ],
+         "cons": [
+          "要把旧机寄回",
+          "等待时间最长",
+          "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+          "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+         ],
+         "required_user_confirmation": [
+          "确认提交申请"
+         ],
+         "evidence_ids": [
+          "WARRANTY-US-REMEDY"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "score": {
+          "total": 0.633,
+          "evidence_coverage": 0.333,
+          "information_gain": 0,
+          "policy_fit": 1,
+          "user_effort": 0.6,
+          "repetition": 0,
+          "risk": 0.1
+         },
+         "tied_alternative": {
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         "tier": 2,
+         "recommended": true,
+         "basis": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "clause_title": "美国质保的救济顺序",
+           "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+           "decided_by": "rule_engine",
+           "source_status": "review_required",
+           "source_url": "https://www.anker.com/policies/refund-policy"
+          }
+         ],
+         "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+        },
+        "feedback_options": [
+         "choose",
+         "correct_facts",
+         "reject_plan"
+        ],
+        "card_seq": 1,
+        "understanding": {
+         "summary": "你的 Anker 633 Magnetic Battery (MagGo)（A1641）充电很慢，自查结果是换线、换充电头都还是慢，疑似主机；AnkerDirect（Amazon 官方店）购买，购买日期 2025-03-15，地区美国。",
+         "fields": [
+          {
+           "field": "sku",
+           "label": "产品型号",
+           "value": "A1641",
+           "display": "A1641 · Anker 633 Magnetic Battery (MagGo)",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "purchase_date",
+           "label": "购买时间",
+           "value": "2025-03-15",
+           "display": "2025-03-15",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "channel",
+           "label": "购买渠道",
+           "value": "ankerdirect",
+           "display": "AnkerDirect（Amazon 官方店）",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "region",
+           "label": "购买地区",
+           "value": "US",
+           "display": "美国",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "symptom",
+           "label": "故障现象",
+           "value": "slow_charging",
+           "display": "充电很慢",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "diag_result",
+           "label": "自查结果",
+           "value": "host_suspected",
+           "display": "换线、换充电头都还是慢，疑似主机",
+           "source": "user_input",
+           "verified": false,
+           "editable": false
+          }
+         ],
+         "corrections": 0,
+         "max_corrections": 2
+        },
+        "options": [
+         {
+          "plan_id": "pl_c_e475273fd9_c1_1",
+          "action": "OFFER_REPLACEMENT",
+          "title": "免费换新，寄回旧机",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 4 个工作日",
+          "pros": [
+           "拿到一台好的，问题一次解决"
+          ],
+          "cons": [
+           "要把旧机寄回",
+           "等待时间最长",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.633,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.6,
+           "repetition": 0,
+           "risk": 0.1
+          },
+          "tied_alternative": {
+           "action": "OFFER_REFUND",
+           "title": "部分退款",
+           "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+          },
+          "tier": 2,
+          "recommended": true,
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         {
+          "plan_id": "pl_c_e475273fd9_c1_2",
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 6 个工作日",
+          "pros": [
+           "不用寄回，钱直接退给你"
+          ],
+          "cons": [
+           "按已用时长折算，退的不是全款",
+           "充电宝的问题本身没有解决",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.933,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.2,
+           "repetition": 0,
+           "risk": 0.2
+          },
+          "tier": 2,
+          "refund": {
+           "amount": 12.42,
+           "currency": "USD"
+          },
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         }
+        ],
+        "reject_reasons": [
+         {
+          "code": "too_expensive",
+          "label": "太贵了"
+         },
+         {
+          "code": "too_slow",
+          "label": "太慢了"
+         },
+         {
+          "code": "want_other",
+          "label": "我想要别的办法"
+         },
+         {
+          "code": "other",
+          "label": "其他原因"
+         }
+        ],
+        "exception_offer": {
+         "reason": "too_slow",
+         "explanation": "卡上最快的是「免费换新，寄回旧机」，约 4 个工作日，规则内没有更快的办法了。"
+        },
+        "quick_replies": [
+         {
+          "label": "请人工看看有没有例外",
+          "action": "request_handoff",
+          "payload": {
+           "reason": "plan_rejected"
+          }
+         },
+         {
+          "label": "我再看看上面的方案",
+          "action": "close_offer"
+         }
+        ],
+        "status": "pending"
+       },
+       "evidence_ids": [
+        "WARRANTY-US-REMEDY",
+        "WARRANTY-US-REMEDY"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "POST",
+     "path": "/cases/c_e475273fd9/actions",
+     "body": {
+      "case_version": 5,
+      "action": "request_handoff"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 6,
+       "state": "HANDOFF_PENDING",
+       "reply": "好的，正在为您转接人工客服，已经把前面聊的内容一并带过去了。工单号 MOCK-TK-000002，当前状态：未接通（排队等人工同事）。",
+       "card": {
+        "card_type": "handoff"
+       },
+       "evidence_ids": [
+        "receipt:order_lookup:c_e475273fd9",
+        "WARRANTY-US-REMEDY"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": "pending"
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "GET",
+     "path": "/cases/c_e475273fd9/cards",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "state": "HANDOFF_PENDING",
+       "cards": [
+        {
+         "card_seq": 1,
+         "status": "voided",
+         "phase": "voided",
+         "label": "已作废（已被新方案或转人工取代）",
+         "void_reason": "转人工"
+        }
+       ],
+       "receipt": {
+        "title": "转接回执",
+        "label": "已提交 · 等待接受",
+        "ticket_ref": "MOCK-TK-000002",
+        "text": "回执号 MOCK-TK-000002"
+       },
+       "pending_verify": []
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "GET",
+     "path": "/cases/c_e475273fd9/cards/lifecycle",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "events": [
+        {
+         "card_seq": 1,
+         "event": "created",
+         "to": "pending",
+         "status": "pending",
+         "label": "待你选择",
+         "turn": 1,
+         "at": "2026-10-15T04:15:50.066106675+08:00"
+        },
+        {
+         "card_seq": 1,
+         "event": "phase_changed",
+         "from": "pending",
+         "to": "voided",
+         "status": "voided",
+         "label": "已作废（已被新方案或转人工取代）",
+         "void_reason": "转人工",
+         "turn": 1,
+         "at": "2026-10-15T04:15:50.670912987+08:00"
+        }
+       ],
+       "note": "按每次会话写入时的 /cards 状态比对得出；只记本进程启动后（或 VIEW_LOG 落盘）的变化",
+       "phases": [
+        "pending",
+        "submitted",
+        "in_progress",
+        "waiting_human",
+        "done",
+        "voided"
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "GET",
+     "path": "/cases/c_e475273fd9/trace",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "case_version": 6,
+       "triage": [
+        {
+         "judgment": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "information_status": "complete",
+          "missing_fields": [],
+          "needs_user_data": true,
+          "tool_domain": "warranty",
+          "needs_reasoning": false,
+          "human_requested": false,
+          "risk": {
+           "safety": false,
+           "privacy": false,
+           "legal": false,
+           "complaint": false
+          },
+          "entities": {
+           "channel": {
+            "value": "ankerdirect",
+            "source": "llm",
+            "confidence": 0.8
+           },
+           "purchase_date": {
+            "value": "2025-03-15",
+            "source": "user_input",
+            "confidence": 0.8
+           },
+           "region": {
+            "value": "US",
+            "source": "user_input",
+            "confidence": 0.9
+           },
+           "sku": {
+            "value": "A1641",
+            "source": "llm",
+            "confidence": 0.85
+           },
+           "symptom": {
+            "value": "slow_charging",
+            "source": "llm",
+            "confidence": 0.9
+           }
+          },
+          "confidence": {
+           "intent": 0.9,
+           "information": 0.9,
+           "risk": 0.8
+          }
+         },
+         "routing": {
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "confidence_band": "high",
+          "triggered_flags": [],
+          "service_action_gate": true,
+          "reason": "答案依赖该用户的订单或质保状态"
+         },
+         "trace": {
+          "model_family": "keyword_stub",
+          "model_version": "keyword-triage-v1",
+          "schema_version": "triage-judgment/2026-09-23",
+          "rejudge_node": "first_entry"
+         }
+        }
+       ],
+       "audit": [
+        {
+         "seq": 1,
+         "kind": "capability",
+         "detail": "stub-keyword-v0 (非 LLM，P0 骨架用) 抽出 5 条证据",
+         "evidence_version": 1
+        },
+        {
+         "seq": 2,
+         "kind": "capability",
+         "detail": "前置分诊（keyword_stub）：troubleshooting/charging_failure → TOOL_API（P3_user_data，high 置信）标签 []",
+         "evidence_version": 1
+        },
+        {
+         "seq": 3,
+         "kind": "capability",
+         "detail": "订单系统回执 not_found（查无此单）：不等于拒绝质保，改用用户所述信息并标未核实",
+         "evidence_version": 1
+        },
+        {
+         "seq": 4,
+         "kind": "capability",
+         "detail": "订单系统查无此单（not_found），按 US power_bank/ganprime_prime_maggo 质保 24 个月（review_required）推算在保=true（inferred，非已核实）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 5,
+         "kind": "transition",
+         "detail": "INTAKE → CLARIFYING（抽取完成，进入问清）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 6,
+         "kind": "transition",
+         "detail": "型号已定或无候选，消歧结束",
+         "evidence_version": 2
+        },
+        {
+         "seq": 7,
+         "kind": "transition",
+         "detail": "CLARIFYING → DIAGNOSING（信息已齐，先带用户自查（slow_charging 自查图，依据 KB-PB-CHARGING-SPEED））",
+         "evidence_version": 2
+        },
+        {
+         "seq": 8,
+         "kind": "capability",
+         "detail": "自查 cable → unchanged（还是慢）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 9,
+         "kind": "capability",
+         "detail": "自查 charger → unchanged（还是慢）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 10,
+         "kind": "adjudication",
+         "detail": "自查结论 host_suspected（换线、换充电头都还是慢，疑似主机），据此重查规则",
+         "evidence_version": 3
+        },
+        {
+         "seq": 11,
+         "kind": "transition",
+         "detail": "DIAGNOSING → PLANNING（自查结束：换线、换充电头都还是慢，疑似主机）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 12,
+         "kind": "adjudication",
+         "detail": "规则 R-PB-US-SLOW-HOST → 可行集 [replace refund_partial]（30 天退货窗口内=false）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 13,
+         "kind": "adjudication",
+         "detail": "推演：候选取自规则可行集 [replace refund_partial]（资格已由规则引擎判定，依据 WARRANTY-US-REMEDY）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 14,
+         "kind": "adjudication",
+         "detail": "推演：replace 得分 0.63（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.60 − 重复 0.00 − 风险 0.10）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 15,
+         "kind": "adjudication",
+         "detail": "推演：refund_partial 得分 0.93（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.20 − 重复 0.00 − 风险 0.20）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 16,
+         "kind": "adjudication",
+         "detail": "推演：replace 与 refund_partial 属政策等价组（官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择）：呈现二选一，主次按政策顺序",
+         "evidence_version": 3
+        },
+        {
+         "seq": 17,
+         "kind": "transition",
+         "detail": "PLANNING → AWAITING_CONFIRMATION（签发第 1 张方案卡（2 个方案），等用户选择）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 18,
+         "kind": "transition",
+         "detail": "用户认为第 1 张方案卡的方案不合适（太慢了）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 19,
+         "kind": "transition",
+         "detail": "AWAITING_CONFIRMATION → HANDOFF_PENDING（user_request）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 20,
+         "kind": "capability",
+         "detail": "转人工已建单 MOCK-TK-000002",
+         "evidence_version": 3
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "GET",
+     "path": "/cases/c_e475273fd9/progress",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "changes": [
+        {
+         "field": "stage",
+         "old": "",
+         "new": "受理",
+         "by": "rule",
+         "turn": 0,
+         "source": "state=INTAKE",
+         "at": "2026-10-15T04:15:49.459995511+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "受理",
+         "new": "诊断",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=DIAGNOSING",
+         "at": "2026-10-15T04:15:49.461949822+08:00"
+        },
+        {
+         "field": "sku",
+         "old": "",
+         "new": "A1641",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:49.461949822+08:00"
+        },
+        {
+         "field": "symptom",
+         "old": "",
+         "new": "slow_charging",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:49.461949822+08:00"
+        },
+        {
+         "field": "channel",
+         "old": "",
+         "new": "ankerdirect",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:49.461949822+08:00"
+        },
+        {
+         "field": "purchase_date",
+         "old": "",
+         "new": "2025-03-15",
+         "by": "ai",
+         "turn": 1,
+         "source": "user_input",
+         "at": "2026-10-15T04:15:49.461949822+08:00"
+        },
+        {
+         "field": "within_warranty",
+         "old": "",
+         "new": "true",
+         "by": "ai",
+         "turn": 1,
+         "source": "inferred",
+         "at": "2026-10-15T04:15:49.461949822+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "诊断",
+         "new": "方案",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=AWAITING_CONFIRMATION",
+         "at": "2026-10-15T04:15:50.066094348+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "方案",
+         "new": "等待人工",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=HANDOFF_PENDING",
+         "at": "2026-10-15T04:15:50.670877788+08:00"
+        },
+        {
+         "field": "receipt_ref",
+         "old": "",
+         "new": "MOCK-TK-000002",
+         "by": "tool",
+         "turn": 1,
+         "source": "receipt",
+         "at": "2026-10-15T04:15:50.670877788+08:00"
+        },
+        {
+         "field": "handoff_reason",
+         "old": "",
+         "new": "user_request",
+         "by": "rule",
+         "turn": 1,
+         "source": "用户点击转人工",
+         "at": "2026-10-15T04:15:50.670877788+08:00"
+        }
+       ],
+       "editable": {
+        "ai": [
+         "todo",
+         "eta_note"
+        ],
+        "human": [
+         "todo",
+         "eta_note",
+         "agent_note"
+        ]
+       },
+       "fields": [
+        {
+         "key": "stage",
+         "label": "阶段",
+         "value": "等待人工",
+         "by": "rule",
+         "source": "state=HANDOFF_PENDING",
+         "locked": true
+        },
+        {
+         "key": "sku",
+         "label": "型号",
+         "value": "A1641",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "symptom",
+         "label": "问题",
+         "value": "slow_charging",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "channel",
+         "label": "购买渠道",
+         "value": "ankerdirect",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "purchase_date",
+         "label": "购买日期",
+         "value": "2025-03-15",
+         "by": "ai",
+         "source": "user_input",
+         "locked": true
+        },
+        {
+         "key": "within_warranty",
+         "label": "保修状态",
+         "value": "true",
+         "by": "ai",
+         "source": "inferred",
+         "locked": true
+        },
+        {
+         "key": "receipt_ref",
+         "label": "受理号",
+         "value": "MOCK-TK-000002",
+         "by": "tool",
+         "source": "receipt",
+         "locked": true
+        },
+        {
+         "key": "handoff_reason",
+         "label": "转人工原因",
+         "value": "user_request",
+         "by": "rule",
+         "source": "用户点击转人工",
+         "locked": true
+        }
+       ],
+       "stage_index": 0,
+       "stages": [
+        "受理",
+        "诊断",
+        "方案",
+        "办理",
+        "完成"
+       ],
+       "state": "HANDOFF_PENDING"
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "GET",
+     "path": "/cases/c_e475273fd9/closing",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "status": "draft",
+       "status_label": "草稿（未完结）",
+       "missing": [
+        "待人工结案记录",
+        "待用户确认已解决"
+       ],
+       "version": 1,
+       "case": {
+        "user_confirmed": false,
+        "handed_off": true,
+        "human_closed": false,
+        "pack": "power_bank",
+        "pack_version": "v1+8be2a777d6d5",
+        "rule_snapshot": "rules-eb062c40bc63",
+        "family": "power_bank",
+        "sku": "A1641",
+        "symptom": "slow_charging",
+        "intent": "troubleshooting",
+        "escalation": "user_request",
+        "tried": [
+         {
+          "action": "GUIDE",
+          "node_id": "cable",
+          "result": "unchanged",
+          "note": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？"
+         },
+         {
+          "action": "GUIDE",
+          "node_id": "charger",
+          "result": "unchanged",
+          "note": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？"
+         },
+         {
+          "action": "OFFER_REPLACEMENT",
+          "result": "rejected",
+          "note": "第 1 张方案卡整体不接受（太慢了）"
+         }
+        ]
+       },
+       "user_quotes": [
+        "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+       ],
+       "user_quote_refs": [
+        {
+         "turn": 0,
+         "text": "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+        }
+       ],
+       "end_kind": "handed_off_open",
+       "timeline": {
+        "requested_at": "2026-10-15T04:13:16+08:00",
+        "queued_at": "2026-10-15T04:13:16+08:00"
+       },
+       "emotion": {
+        "grade": "L1_calm",
+        "check": "待核对"
+       },
+       "satisfaction": null,
+       "satisfaction_note": "未收集",
+       "source": {
+        "builder": "rules",
+        "pack": "power_bank",
+        "pack_version": "v1+8be2a777d6d5",
+        "rule_snapshot": "rules-eb062c40bc63"
+       },
+       "related": [],
+       "history": [
+        {
+         "version": 1,
+         "status": "draft",
+         "at": "2026-10-15T04:15:50+08:00"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:50+08:00",
+     "method": "GET",
+     "path": "/cases/c_e475273fd9/turn-views",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_e475273fd9",
+       "note": "旁路视图：不进信封、不改回复文本；reply_segments 是规则切句标注",
+       "turns": [
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:49.461908194+08:00",
+         "state": "DIAGNOSING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "step",
+          "next_action": "tap_button",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "KB-PB-CHARGING-SPEED",
+           "via": "diag"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "充电慢多数出在线和充电头上，先花一两分钟排除一下，免得白白寄一趟。"
+          },
+          {
+           "role": "confirm",
+           "text": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:49.763879924+08:00",
+         "state": "DIAGNOSING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "step",
+          "next_action": "tap_button",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "KB-PB-CHARGING-SPEED",
+           "via": "diag"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "线没问题。"
+          },
+          {
+           "role": "confirm",
+           "text": "再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:50.066034252+08:00",
+         "state": "AWAITING_CONFIRMATION",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "card",
+          "next_action": "choose_option",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "empathy",
+           "text": "我把理解的情况和能办的办法整理在下面这张卡上了。"
+          },
+          {
+           "role": "plan",
+           "text": "按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "options": [
+            {
+             "plan_id": "pl_c_e475273fd9_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_e475273fd9_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "options": [
+            {
+             "plan_id": "pl_c_e475273fd9_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_e475273fd9_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:50.368473996+08:00",
+         "state": "AWAITING_CONFIRMATION",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "card",
+          "next_action": "choose_option",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "卡上最快的是「免费换新，寄回旧机」，约 4 个工作日，规则内没有更快的办法了。如果你觉得这些都不合适，我可以请人工同事看看有没有例外；也可以再看看上面的方案。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "options": [
+            {
+             "plan_id": "pl_c_e475273fd9_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_e475273fd9_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "options": [
+            {
+             "plan_id": "pl_c_e475273fd9_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_e475273fd9_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:50.670826544+08:00",
+         "state": "HANDOFF_PENDING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "handoff",
+          "next_action": "wait_agent",
+          "source": "triage"
+         },
+         "kb_refs": [],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "好的，正在为您转接人工客服，已经把前面聊的内容一并带过去了。工单号 MOCK-TK-000002，当前状态：未接通（排队等人工同事）。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "fix": {
+   "case_id": "c_17f77c6762",
+   "exchanges": [
+    {
+     "t": "2026-10-15T04:15:51+08:00",
+     "method": "POST",
+     "path": "/cases",
+     "body": {},
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "case_version": 1,
+       "state": "INTAKE",
+       "reply": "你好，请描述遇到的问题：是哪款产品、出现了什么现象？",
+       "card": {
+        "card_type": "clarify",
+        "question": "你好，请描述遇到的问题：是哪款产品、出现了什么现象？"
+       },
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:51+08:00",
+     "method": "POST",
+     "path": "/cases/c_17f77c6762/turns",
+     "body": {
+      "text": "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "case_version": 2,
+       "state": "DIAGNOSING",
+       "reply": "充电慢多数出在线和充电头上，先花一两分钟排除一下，免得白白寄一趟。先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+       "card": {
+        "card_type": "step",
+        "question": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+        "plan": {
+         "plan_id": "dg_c_17f77c6762_cable",
+         "action": "GUIDE",
+         "title": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "required_user_confirmation": [],
+         "evidence_ids": [
+          "KB-PB-CHARGING-SPEED"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "tier": 1,
+         "expected_observation": "换线后充电速度明显变快",
+         "stop_conditions": [
+          "机身烫得握不住",
+          "闻到焦糊味",
+          "外壳鼓起"
+         ]
+        },
+        "feedback_options": [
+         "done",
+         "unchanged",
+         "cannot_do"
+        ],
+        "quick_replies": [
+         {
+          "label": "换线后快了",
+          "action": "report_step",
+          "payload": {
+           "result": "done"
+          }
+         },
+         {
+          "label": "还是慢",
+          "action": "report_step",
+          "payload": {
+           "result": "unchanged"
+          }
+         },
+         {
+          "label": "手边没有别的线",
+          "action": "report_step",
+          "payload": {
+           "result": "cannot_do"
+          }
+         }
+        ]
+       },
+       "evidence_ids": [
+        "KB-PB-CHARGING-SPEED"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:51+08:00",
+     "method": "POST",
+     "path": "/cases/c_17f77c6762/actions",
+     "body": {
+      "case_version": 2,
+      "action": "report_step",
+      "result": "unchanged"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "case_version": 3,
+       "state": "DIAGNOSING",
+       "reply": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+       "card": {
+        "card_type": "step",
+        "question": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+        "plan": {
+         "plan_id": "dg_c_17f77c6762_charger",
+         "action": "GUIDE",
+         "title": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "required_user_confirmation": [],
+         "evidence_ids": [
+          "KB-PB-CHARGING-SPEED"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "tier": 1,
+         "expected_observation": "换充电头后充电速度明显变快",
+         "stop_conditions": [
+          "机身烫得握不住",
+          "闻到焦糊味",
+          "外壳鼓起"
+         ]
+        },
+        "feedback_options": [
+         "done",
+         "unchanged",
+         "cannot_do"
+        ],
+        "quick_replies": [
+         {
+          "label": "换了之后快了",
+          "action": "report_step",
+          "payload": {
+           "result": "done"
+          }
+         },
+         {
+          "label": "还是慢",
+          "action": "report_step",
+          "payload": {
+           "result": "unchanged"
+          }
+         },
+         {
+          "label": "没有别的充电头",
+          "action": "report_step",
+          "payload": {
+           "result": "cannot_do"
+          }
+         }
+        ]
+       },
+       "evidence_ids": [
+        "KB-PB-CHARGING-SPEED"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:51+08:00",
+     "method": "POST",
+     "path": "/cases/c_17f77c6762/actions",
+     "body": {
+      "case_version": 3,
+      "action": "report_step",
+      "result": "unchanged"
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "case_version": 4,
+       "state": "AWAITING_CONFIRMATION",
+       "reply": "我把理解的情况和能办的办法整理在下面这张卡上了。按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。",
+       "card": {
+        "card_type": "solution",
+        "plan": {
+         "plan_id": "pl_c_17f77c6762_c1_1",
+         "action": "OFFER_REPLACEMENT",
+         "title": "免费换新，寄回旧机",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "estimated_time": "约 4 个工作日",
+         "pros": [
+          "拿到一台好的，问题一次解决"
+         ],
+         "cons": [
+          "要把旧机寄回",
+          "等待时间最长",
+          "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+          "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+         ],
+         "required_user_confirmation": [
+          "确认提交申请"
+         ],
+         "evidence_ids": [
+          "WARRANTY-US-REMEDY"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "score": {
+          "total": 0.633,
+          "evidence_coverage": 0.333,
+          "information_gain": 0,
+          "policy_fit": 1,
+          "user_effort": 0.6,
+          "repetition": 0,
+          "risk": 0.1
+         },
+         "tied_alternative": {
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         "tier": 2,
+         "recommended": true,
+         "basis": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "clause_title": "美国质保的救济顺序",
+           "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+           "decided_by": "rule_engine",
+           "source_status": "review_required",
+           "source_url": "https://www.anker.com/policies/refund-policy"
+          }
+         ],
+         "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+        },
+        "feedback_options": [
+         "choose",
+         "correct_facts",
+         "reject_plan"
+        ],
+        "card_seq": 1,
+        "understanding": {
+         "summary": "你的 Anker 633 Magnetic Battery (MagGo)（A1641）充电很慢，自查结果是换线、换充电头都还是慢，疑似主机；AnkerDirect（Amazon 官方店）购买，购买日期 2025-03-15，地区美国。",
+         "fields": [
+          {
+           "field": "sku",
+           "label": "产品型号",
+           "value": "A1641",
+           "display": "A1641 · Anker 633 Magnetic Battery (MagGo)",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "purchase_date",
+           "label": "购买时间",
+           "value": "2025-03-15",
+           "display": "2025-03-15",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "channel",
+           "label": "购买渠道",
+           "value": "ankerdirect",
+           "display": "AnkerDirect（Amazon 官方店）",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "region",
+           "label": "购买地区",
+           "value": "US",
+           "display": "美国",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "symptom",
+           "label": "故障现象",
+           "value": "slow_charging",
+           "display": "充电很慢",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "diag_result",
+           "label": "自查结果",
+           "value": "host_suspected",
+           "display": "换线、换充电头都还是慢，疑似主机",
+           "source": "user_input",
+           "verified": false,
+           "editable": false
+          }
+         ],
+         "corrections": 0,
+         "max_corrections": 2
+        },
+        "options": [
+         {
+          "plan_id": "pl_c_17f77c6762_c1_1",
+          "action": "OFFER_REPLACEMENT",
+          "title": "免费换新，寄回旧机",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 4 个工作日",
+          "pros": [
+           "拿到一台好的，问题一次解决"
+          ],
+          "cons": [
+           "要把旧机寄回",
+           "等待时间最长",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.633,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.6,
+           "repetition": 0,
+           "risk": 0.1
+          },
+          "tied_alternative": {
+           "action": "OFFER_REFUND",
+           "title": "部分退款",
+           "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+          },
+          "tier": 2,
+          "recommended": true,
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         {
+          "plan_id": "pl_c_17f77c6762_c1_2",
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 6 个工作日",
+          "pros": [
+           "不用寄回，钱直接退给你"
+          ],
+          "cons": [
+           "按已用时长折算，退的不是全款",
+           "充电宝的问题本身没有解决",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.933,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.2,
+           "repetition": 0,
+           "risk": 0.2
+          },
+          "tier": 2,
+          "refund": {
+           "amount": 12.42,
+           "currency": "USD"
+          },
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         }
+        ],
+        "reject_reasons": [
+         {
+          "code": "too_expensive",
+          "label": "太贵了"
+         },
+         {
+          "code": "too_slow",
+          "label": "太慢了"
+         },
+         {
+          "code": "want_other",
+          "label": "我想要别的办法"
+         },
+         {
+          "code": "other",
+          "label": "其他原因"
+         }
+        ],
+        "status": "pending"
+       },
+       "evidence_ids": [
+        "WARRANTY-US-REMEDY",
+        "WARRANTY-US-REMEDY"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:51+08:00",
+     "method": "POST",
+     "path": "/cases/c_17f77c6762/actions",
+     "body": {
+      "case_version": 4,
+      "action": "correct_facts",
+      "corrections": {
+       "purchase_date": "2026-08-01"
+      }
+     },
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "case_version": 5,
+       "state": "AWAITING_CONFIRMATION",
+       "reply": "按您说的重新核对了一遍，变了的地方标在卡上了。按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。",
+       "card": {
+        "card_type": "solution",
+        "plan": {
+         "plan_id": "pl_c_17f77c6762_c2_1",
+         "action": "OFFER_REPLACEMENT",
+         "title": "免费换新，寄回旧机",
+         "eligibility": "eligible",
+         "cost": {
+          "amount": 0,
+          "currency": "USD"
+         },
+         "estimated_time": "约 4 个工作日",
+         "pros": [
+          "拿到一台好的，问题一次解决"
+         ],
+         "cons": [
+          "要把旧机寄回",
+          "等待时间最长",
+          "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+          "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+         ],
+         "required_user_confirmation": [
+          "确认提交申请"
+         ],
+         "evidence_ids": [
+          "WARRANTY-US-REMEDY"
+         ],
+         "policy_snapshot": "rules-eb062c40bc63",
+         "allowed": true,
+         "score": {
+          "total": 0.633,
+          "evidence_coverage": 0.333,
+          "information_gain": 0,
+          "policy_fit": 1,
+          "user_effort": 0.6,
+          "repetition": 0,
+          "risk": 0.1
+         },
+         "tied_alternative": {
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         "tier": 2,
+         "recommended": true,
+         "basis": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "clause_title": "美国质保的救济顺序",
+           "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+           "decided_by": "rule_engine",
+           "source_status": "review_required",
+           "source_url": "https://www.anker.com/policies/refund-policy"
+          }
+         ],
+         "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+        },
+        "feedback_options": [
+         "choose",
+         "correct_facts",
+         "reject_plan"
+        ],
+        "card_seq": 2,
+        "understanding": {
+         "summary": "你的 Anker 633 Magnetic Battery (MagGo)（A1641）充电很慢，自查结果是换线、换充电头都还是慢，疑似主机；AnkerDirect（Amazon 官方店）购买，购买日期 2026-08-01，地区美国。",
+         "fields": [
+          {
+           "field": "sku",
+           "label": "产品型号",
+           "value": "A1641",
+           "display": "A1641 · Anker 633 Magnetic Battery (MagGo)",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "purchase_date",
+           "label": "购买时间",
+           "value": "2026-08-01",
+           "display": "2026-08-01",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "channel",
+           "label": "购买渠道",
+           "value": "ankerdirect",
+           "display": "AnkerDirect（Amazon 官方店）",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "region",
+           "label": "购买地区",
+           "value": "US",
+           "display": "美国",
+           "source": "user_input",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "symptom",
+           "label": "故障现象",
+           "value": "slow_charging",
+           "display": "充电很慢",
+           "source": "llm",
+           "verified": false,
+           "editable": true
+          },
+          {
+           "field": "diag_result",
+           "label": "自查结果",
+           "value": "host_suspected",
+           "display": "换线、换充电头都还是慢，疑似主机",
+           "source": "user_input",
+           "verified": false,
+           "editable": false
+          }
+         ],
+         "corrections": 1,
+         "max_corrections": 2
+        },
+        "options": [
+         {
+          "plan_id": "pl_c_17f77c6762_c2_1",
+          "action": "OFFER_REPLACEMENT",
+          "title": "免费换新，寄回旧机",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 4 个工作日",
+          "pros": [
+           "拿到一台好的，问题一次解决"
+          ],
+          "cons": [
+           "要把旧机寄回",
+           "等待时间最长",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）"
+          ],
+          "required_user_confirmation": [
+           "确认提交申请"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.633,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.6,
+           "repetition": 0,
+           "risk": 0.1
+          },
+          "tied_alternative": {
+           "action": "OFFER_REFUND",
+           "title": "部分退款",
+           "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+          },
+          "tier": 2,
+          "recommended": true,
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         },
+         {
+          "plan_id": "pl_c_17f77c6762_c2_2",
+          "action": "OFFER_REFUND",
+          "title": "部分退款",
+          "eligibility": "eligible",
+          "cost": {
+           "amount": 0,
+           "currency": "USD"
+          },
+          "estimated_time": "约 6 个工作日",
+          "pros": [
+           "不用寄回，钱直接退给你"
+          ],
+          "cons": [
+           "按已用时长折算，退的不是全款",
+           "充电宝的问题本身没有解决",
+           "办理时同事可能请你补购买凭证（订单系统核实）（官网质保举证要求）",
+           "办理时同事可能请你补序列号或清晰图片（官网质保举证要求）",
+           "金额超过售价一半，选定后由人工同事批准再办"
+          ],
+          "required_user_confirmation": [
+           "提交人工批准"
+          ],
+          "evidence_ids": [
+           "WARRANTY-US-REMEDY"
+          ],
+          "policy_snapshot": "rules-eb062c40bc63",
+          "allowed": true,
+          "score": {
+           "total": 0.933,
+           "evidence_coverage": 0.333,
+           "information_gain": 0,
+           "policy_fit": 1,
+           "user_effort": 0.2,
+           "repetition": 0,
+           "risk": 0.2
+          },
+          "tier": 3,
+          "refund": {
+           "amount": 53.85,
+           "currency": "USD"
+          },
+          "basis": [
+           {
+            "clause_id": "WARRANTY-US-REMEDY",
+            "clause_title": "美国质保的救济顺序",
+            "excerpt": "质量问题按此顺序处理：优先提供同价翻新机，没有翻新机时发新机；无法更换或用户不愿更换时，按使用时长部分退款（原文“If replacement is not possible or not preferred, a partial refund”）。替换件质保取原剩余期与三个月中较长者。",
+            "decided_by": "rule_engine",
+            "source_status": "review_required",
+            "source_url": "https://www.anker.com/policies/refund-policy"
+           }
+          ],
+          "tie_basis": "官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择"
+         }
+        ],
+        "changes": [
+         "购买时间：2025-03-15 → 2026-08-01"
+        ],
+        "reject_reasons": [
+         {
+          "code": "too_expensive",
+          "label": "太贵了"
+         },
+         {
+          "code": "too_slow",
+          "label": "太慢了"
+         },
+         {
+          "code": "want_other",
+          "label": "我想要别的办法"
+         },
+         {
+          "code": "other",
+          "label": "其他原因"
+         }
+        ],
+        "status": "pending"
+       },
+       "evidence_ids": [
+        "WARRANTY-US-REMEDY",
+        "WARRANTY-US-REMEDY"
+       ],
+       "data_mode": "mock",
+       "ai_disclosure": {
+        "is_ai_generated": true,
+        "notice_text": "本回复由 AI 助手生成并经保修规则引擎核验，你可以随时转接人工客服。"
+       },
+       "escalation": {
+        "available": true,
+        "entry_label": "转人工"
+       },
+       "outcome": {
+        "resolved": false,
+        "confirmation": "none",
+        "handoff_status": null
+       }
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:52+08:00",
+     "method": "GET",
+     "path": "/cases/c_17f77c6762/cards",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "state": "AWAITING_CONFIRMATION",
+       "cards": [
+        {
+         "card_seq": 1,
+         "status": "voided",
+         "phase": "voided",
+         "label": "已作废（已被新方案或转人工取代）",
+         "void_reason": "用户更正了卡上的情况"
+        },
+        {
+         "card_seq": 2,
+         "status": "pending",
+         "phase": "pending",
+         "label": "待你选择"
+        }
+       ],
+       "pending_verify": []
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:52+08:00",
+     "method": "GET",
+     "path": "/cases/c_17f77c6762/cards/lifecycle",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "events": [
+        {
+         "card_seq": 1,
+         "event": "created",
+         "to": "pending",
+         "status": "pending",
+         "label": "待你选择",
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.640176324+08:00"
+        },
+        {
+         "card_seq": 1,
+         "event": "phase_changed",
+         "from": "pending",
+         "to": "voided",
+         "status": "voided",
+         "label": "已作废（已被新方案或转人工取代）",
+         "void_reason": "用户更正了卡上的情况",
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.942462888+08:00"
+        },
+        {
+         "card_seq": 2,
+         "event": "created",
+         "to": "pending",
+         "status": "pending",
+         "label": "待你选择",
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.942462888+08:00"
+        }
+       ],
+       "note": "按每次会话写入时的 /cards 状态比对得出；只记本进程启动后（或 VIEW_LOG 落盘）的变化",
+       "phases": [
+        "pending",
+        "submitted",
+        "in_progress",
+        "waiting_human",
+        "done",
+        "voided"
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:52+08:00",
+     "method": "GET",
+     "path": "/cases/c_17f77c6762/trace",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "case_version": 5,
+       "triage": [
+        {
+         "judgment": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "information_status": "complete",
+          "missing_fields": [],
+          "needs_user_data": true,
+          "tool_domain": "warranty",
+          "needs_reasoning": false,
+          "human_requested": false,
+          "risk": {
+           "safety": false,
+           "privacy": false,
+           "legal": false,
+           "complaint": false
+          },
+          "entities": {
+           "channel": {
+            "value": "ankerdirect",
+            "source": "llm",
+            "confidence": 0.8
+           },
+           "purchase_date": {
+            "value": "2025-03-15",
+            "source": "user_input",
+            "confidence": 0.8
+           },
+           "region": {
+            "value": "US",
+            "source": "user_input",
+            "confidence": 0.9
+           },
+           "sku": {
+            "value": "A1641",
+            "source": "llm",
+            "confidence": 0.85
+           },
+           "symptom": {
+            "value": "slow_charging",
+            "source": "llm",
+            "confidence": 0.9
+           }
+          },
+          "confidence": {
+           "intent": 0.9,
+           "information": 0.9,
+           "risk": 0.8
+          }
+         },
+         "routing": {
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "confidence_band": "high",
+          "triggered_flags": [],
+          "service_action_gate": true,
+          "reason": "答案依赖该用户的订单或质保状态"
+         },
+         "trace": {
+          "model_family": "keyword_stub",
+          "model_version": "keyword-triage-v1",
+          "schema_version": "triage-judgment/2026-09-23",
+          "rejudge_node": "first_entry"
+         }
+        }
+       ],
+       "audit": [
+        {
+         "seq": 1,
+         "kind": "capability",
+         "detail": "stub-keyword-v0 (非 LLM，P0 骨架用) 抽出 5 条证据",
+         "evidence_version": 1
+        },
+        {
+         "seq": 2,
+         "kind": "capability",
+         "detail": "前置分诊（keyword_stub）：troubleshooting/charging_failure → TOOL_API（P3_user_data，high 置信）标签 []",
+         "evidence_version": 1
+        },
+        {
+         "seq": 3,
+         "kind": "capability",
+         "detail": "订单系统回执 not_found（查无此单）：不等于拒绝质保，改用用户所述信息并标未核实",
+         "evidence_version": 1
+        },
+        {
+         "seq": 4,
+         "kind": "capability",
+         "detail": "订单系统查无此单（not_found），按 US power_bank/ganprime_prime_maggo 质保 24 个月（review_required）推算在保=true（inferred，非已核实）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 5,
+         "kind": "transition",
+         "detail": "INTAKE → CLARIFYING（抽取完成，进入问清）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 6,
+         "kind": "transition",
+         "detail": "型号已定或无候选，消歧结束",
+         "evidence_version": 2
+        },
+        {
+         "seq": 7,
+         "kind": "transition",
+         "detail": "CLARIFYING → DIAGNOSING（信息已齐，先带用户自查（slow_charging 自查图，依据 KB-PB-CHARGING-SPEED））",
+         "evidence_version": 2
+        },
+        {
+         "seq": 8,
+         "kind": "capability",
+         "detail": "自查 cable → unchanged（还是慢）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 9,
+         "kind": "capability",
+         "detail": "自查 charger → unchanged（还是慢）",
+         "evidence_version": 2
+        },
+        {
+         "seq": 10,
+         "kind": "adjudication",
+         "detail": "自查结论 host_suspected（换线、换充电头都还是慢，疑似主机），据此重查规则",
+         "evidence_version": 3
+        },
+        {
+         "seq": 11,
+         "kind": "transition",
+         "detail": "DIAGNOSING → PLANNING（自查结束：换线、换充电头都还是慢，疑似主机）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 12,
+         "kind": "adjudication",
+         "detail": "规则 R-PB-US-SLOW-HOST → 可行集 [replace refund_partial]（30 天退货窗口内=false）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 13,
+         "kind": "adjudication",
+         "detail": "推演：候选取自规则可行集 [replace refund_partial]（资格已由规则引擎判定，依据 WARRANTY-US-REMEDY）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 14,
+         "kind": "adjudication",
+         "detail": "推演：replace 得分 0.63（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.60 − 重复 0.00 − 风险 0.10）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 15,
+         "kind": "adjudication",
+         "detail": "推演：refund_partial 得分 0.93（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.20 − 重复 0.00 − 风险 0.20）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 16,
+         "kind": "adjudication",
+         "detail": "推演：replace 与 refund_partial 属政策等价组（官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择）：呈现二选一，主次按政策顺序",
+         "evidence_version": 3
+        },
+        {
+         "seq": 17,
+         "kind": "transition",
+         "detail": "PLANNING → AWAITING_CONFIRMATION（签发第 1 张方案卡（2 个方案），等用户选择）",
+         "evidence_version": 3
+        },
+        {
+         "seq": 18,
+         "kind": "transition",
+         "detail": "方案卡上的情况被更正（第 1 次）：购买时间：2025-03-15 → 2026-08-01",
+         "evidence_version": 4
+        },
+        {
+         "seq": 19,
+         "kind": "transition",
+         "detail": "AWAITING_CONFIRMATION → PLANNING（用户更正了方案卡上的情况，重查规则）",
+         "evidence_version": 4
+        },
+        {
+         "seq": 20,
+         "kind": "adjudication",
+         "detail": "规则 R-PB-US-SLOW-HOST → 可行集 [replace refund_partial]（30 天退货窗口内=false）",
+         "evidence_version": 4
+        },
+        {
+         "seq": 21,
+         "kind": "adjudication",
+         "detail": "推演：候选取自规则可行集 [replace refund_partial]（资格已由规则引擎判定，依据 WARRANTY-US-REMEDY）",
+         "evidence_version": 4
+        },
+        {
+         "seq": 22,
+         "kind": "adjudication",
+         "detail": "推演：replace 得分 0.63（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.60 − 重复 0.00 − 风险 0.10）",
+         "evidence_version": 4
+        },
+        {
+         "seq": 23,
+         "kind": "adjudication",
+         "detail": "推演：refund_partial 得分 0.93（证据 0.33 + 信息增益 0.00 + 政策契合 1.00 − 用户成本 0.20 − 重复 0.00 − 风险 0.20）",
+         "evidence_version": 4
+        },
+        {
+         "seq": 24,
+         "kind": "adjudication",
+         "detail": "推演：replace 与 refund_partial 属政策等价组（官网救济顺序：无法更换或用户不愿更换时按使用时长部分退款，更换与部分退款之间由用户选择）：呈现二选一，主次按政策顺序",
+         "evidence_version": 4
+        },
+        {
+         "seq": 25,
+         "kind": "transition",
+         "detail": "PLANNING → AWAITING_CONFIRMATION（签发第 2 张方案卡（2 个方案），等用户选择）",
+         "evidence_version": 4
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:52+08:00",
+     "method": "GET",
+     "path": "/cases/c_17f77c6762/progress",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "changes": [
+        {
+         "field": "stage",
+         "old": "",
+         "new": "受理",
+         "by": "rule",
+         "turn": 0,
+         "source": "state=INTAKE",
+         "at": "2026-10-15T04:15:51.033389226+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "受理",
+         "new": "诊断",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=DIAGNOSING",
+         "at": "2026-10-15T04:15:51.035265801+08:00"
+        },
+        {
+         "field": "sku",
+         "old": "",
+         "new": "A1641",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:51.035265801+08:00"
+        },
+        {
+         "field": "symptom",
+         "old": "",
+         "new": "slow_charging",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:51.035265801+08:00"
+        },
+        {
+         "field": "channel",
+         "old": "",
+         "new": "ankerdirect",
+         "by": "ai",
+         "turn": 1,
+         "source": "llm",
+         "at": "2026-10-15T04:15:51.035265801+08:00"
+        },
+        {
+         "field": "purchase_date",
+         "old": "",
+         "new": "2025-03-15",
+         "by": "ai",
+         "turn": 1,
+         "source": "user_input",
+         "at": "2026-10-15T04:15:51.035265801+08:00"
+        },
+        {
+         "field": "within_warranty",
+         "old": "",
+         "new": "true",
+         "by": "ai",
+         "turn": 1,
+         "source": "inferred",
+         "at": "2026-10-15T04:15:51.035265801+08:00"
+        },
+        {
+         "field": "stage",
+         "old": "诊断",
+         "new": "方案",
+         "by": "rule",
+         "turn": 1,
+         "source": "state=AWAITING_CONFIRMATION",
+         "at": "2026-10-15T04:15:51.640159045+08:00"
+        },
+        {
+         "field": "purchase_date",
+         "old": "2025-03-15",
+         "new": "2026-08-01",
+         "by": "ai",
+         "turn": 1,
+         "source": "user_input",
+         "at": "2026-10-15T04:15:51.942447648+08:00"
+        }
+       ],
+       "editable": {
+        "ai": [
+         "todo",
+         "eta_note"
+        ],
+        "human": [
+         "todo",
+         "eta_note",
+         "agent_note"
+        ]
+       },
+       "fields": [
+        {
+         "key": "stage",
+         "label": "阶段",
+         "value": "方案",
+         "by": "rule",
+         "source": "state=AWAITING_CONFIRMATION",
+         "locked": true
+        },
+        {
+         "key": "sku",
+         "label": "型号",
+         "value": "A1641",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "symptom",
+         "label": "问题",
+         "value": "slow_charging",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "channel",
+         "label": "购买渠道",
+         "value": "ankerdirect",
+         "by": "ai",
+         "source": "llm",
+         "locked": true
+        },
+        {
+         "key": "purchase_date",
+         "label": "购买日期",
+         "value": "2026-08-01",
+         "by": "ai",
+         "source": "user_input",
+         "locked": true
+        },
+        {
+         "key": "within_warranty",
+         "label": "保修状态",
+         "value": "true",
+         "by": "ai",
+         "source": "inferred",
+         "locked": true
+        }
+       ],
+       "stage_index": 3,
+       "stages": [
+        "受理",
+        "诊断",
+        "方案",
+        "办理",
+        "完成"
+       ],
+       "state": "AWAITING_CONFIRMATION"
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:52+08:00",
+     "method": "GET",
+     "path": "/cases/c_17f77c6762/closing",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "status": "draft",
+       "status_label": "草稿（未完结）",
+       "missing": [
+        "待用户确认已解决"
+       ],
+       "version": 1,
+       "case": {
+        "user_confirmed": false,
+        "handed_off": false,
+        "human_closed": false,
+        "pack": "power_bank",
+        "pack_version": "v1+8be2a777d6d5",
+        "rule_snapshot": "rules-eb062c40bc63",
+        "family": "power_bank",
+        "sku": "A1641",
+        "symptom": "slow_charging",
+        "intent": "troubleshooting",
+        "tried": [
+         {
+          "action": "GUIDE",
+          "node_id": "cable",
+          "result": "unchanged",
+          "note": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？"
+         },
+         {
+          "action": "GUIDE",
+          "node_id": "charger",
+          "result": "unchanged",
+          "note": "线没问题。再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？"
+         }
+        ]
+       },
+       "user_quotes": [
+        "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+       ],
+       "user_quote_refs": [
+        {
+         "turn": 0,
+         "text": "我的 A1641 充电宝充电特别慢，去年 3 月在亚马逊 AnkerDirect 买的，在美国"
+        }
+       ],
+       "end_kind": "open",
+       "timeline": {},
+       "emotion": {
+        "grade": "L1_calm",
+        "check": "待核对"
+       },
+       "satisfaction": null,
+       "satisfaction_note": "未收集",
+       "source": {
+        "builder": "rules",
+        "pack": "power_bank",
+        "pack_version": "v1+8be2a777d6d5",
+        "rule_snapshot": "rules-eb062c40bc63"
+       },
+       "related": [],
+       "history": [
+        {
+         "version": 1,
+         "status": "draft",
+         "at": "2026-10-15T04:15:52+08:00"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "t": "2026-10-15T04:15:52+08:00",
+     "method": "GET",
+     "path": "/cases/c_17f77c6762/turn-views",
+     "body": null,
+     "status": 200,
+     "resp": {
+      "success": true,
+      "data": {
+       "case_id": "c_17f77c6762",
+       "note": "旁路视图：不进信封、不改回复文本；reply_segments 是规则切句标注",
+       "turns": [
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.035218725+08:00",
+         "state": "DIAGNOSING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "step",
+          "next_action": "tap_button",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "KB-PB-CHARGING-SPEED",
+           "via": "diag"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "充电慢多数出在线和充电头上，先花一两分钟排除一下，免得白白寄一趟。"
+          },
+          {
+           "role": "confirm",
+           "text": "先换一根原装或认证的 USB-C 线，再充一次，速度有变化吗？"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.337065303+08:00",
+         "state": "DIAGNOSING",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "step",
+          "next_action": "tap_button",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "KB-PB-CHARGING-SPEED",
+           "via": "diag"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "线没问题。"
+          },
+          {
+           "role": "confirm",
+           "text": "再换一个 20W 以上、支持 USB-C PD 的充电头试试，速度有变化吗？"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {},
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.640106126+08:00",
+         "state": "AWAITING_CONFIRMATION",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "card",
+          "next_action": "choose_option",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "empathy",
+           "text": "我把理解的情况和能办的办法整理在下面这张卡上了。"
+          },
+          {
+           "role": "plan",
+           "text": "按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "options": [
+            {
+             "plan_id": "pl_c_17f77c6762_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_17f77c6762_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "options": [
+            {
+             "plan_id": "pl_c_17f77c6762_c1_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_17f77c6762_c1_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 12.42,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        },
+        {
+         "turn": 1,
+         "at": "2026-10-15T04:15:51.942386299+08:00",
+         "state": "AWAITING_CONFIRMATION",
+         "intent": {
+          "intent": "troubleshooting",
+          "sub_intent": "charging_failure",
+          "route": "TOOL_API",
+          "priority_rule": "P3_user_data",
+          "verdict_kind": "card",
+          "next_action": "choose_option",
+          "source": "triage"
+         },
+         "kb_refs": [
+          {
+           "clause_id": "WARRANTY-US-REMEDY",
+           "title": "美国质保的救济顺序",
+           "source_url": "https://www.anker.com/policies/refund-policy",
+           "source_status": "review_required",
+           "decided_by": "rule_engine",
+           "via": "resolution"
+          }
+         ],
+         "reply_segments": [
+          {
+           "role": "plan",
+           "text": "按您说的重新核对了一遍，变了的地方标在卡上了。按规则有 2 个办法，第一个是我推荐的，您挑一个。卡上的情况如果不对，点「情况不对，改一下」。"
+          }
+         ],
+         "method": "rule_split",
+         "categories": {
+          "eligibility": {
+           "decided_by": "rule_engine",
+           "options": [
+            {
+             "plan_id": "pl_c_17f77c6762_c2_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_17f77c6762_c2_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 53.85,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution_type": "replace",
+           "source": "inferred",
+           "within_warranty": "true"
+          },
+          "price": {
+           "options": [
+            {
+             "plan_id": "pl_c_17f77c6762_c2_1",
+             "action": "OFFER_REPLACEMENT",
+             "title": "免费换新，寄回旧机",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "estimated_time": "约 4 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            },
+            {
+             "plan_id": "pl_c_17f77c6762_c2_2",
+             "action": "OFFER_REFUND",
+             "title": "部分退款",
+             "eligibility": "eligible",
+             "allowed": true,
+             "cost": {
+              "amount": 0,
+              "currency": "USD"
+             },
+             "refund": {
+              "amount": 53.85,
+              "currency": "USD"
+             },
+             "estimated_time": "约 6 个工作日",
+             "clause_ids": [
+              "WARRANTY-US-REMEDY"
+             ]
+            }
+           ],
+           "resolution": {
+            "cost_to_user": 0,
+            "currency": "USD",
+            "eta_days": 4,
+            "type": "replace"
+           }
+          },
+          "recall": {
+           "active": false
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "shared": [
+  {
+   "t": "2026-10-15T04:30:00+08:00",
+   "method": "GET",
+   "path": "/card-texts",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "success": true,
+    "data": {
+     "closing.draft": "草稿（未完结）",
+     "closing.final": "定稿",
+     "closing.need_human": "待人工结案记录",
+     "closing.need_user": "待用户确认已解决",
+     "closing.related": "同一用户同一设备的其他案件",
+     "closing.satisfaction_na": "未收集",
+     "contact.hidden": "用户未授权，不显示联系方式",
+     "contact.none": "用户没有留联系方式",
+     "emotion.pending_check": "待核对",
+     "emotion.source": "判断依据原句",
+     "evidence.jump": "查看原话",
+     "evidence.none": "没有找到对应原话",
+     "field.quoted": "按报价",
+     "field.unverified": "待核验",
+     "receipt.none": "未接通（暂无回执号）",
+     "receipt.ref": "回执号",
+     "receipt.title": "转接回执",
+     "result.closed_human": "人工已结案：%s",
+     "result.pending": "还没有最终结果",
+     "result.resolved_ai": "已解决（你已确认）",
+     "result.resolved_human": "已解决（人工处理，你已确认）",
+     "result.title": "最终结果",
+     "src.ai": "我理解的 · 待复核",
+     "src.ai_agent": "模型推断 · 待复核",
+     "status.accepted": "已提交 · 人工已接手",
+     "status.done": "已完成",
+     "status.in_progress": "办理中",
+     "status.pending": "待你选择",
+     "status.submitted": "已提交",
+     "status.voided": "已作废（已被新方案或转人工取代）",
+     "status.waiting_accept": "已提交 · 等待接受",
+     "status.waiting_human": "等待人工",
+     "tier2.confirm_body": "「%s」确认后就开始办理，办理中不能撤回。",
+     "tier2.confirm_cancel": "再想想",
+     "tier2.confirm_ok": "确认办理",
+     "tier2.confirm_title": "确认办理这个方案？",
+     "timeline.accepted": "坐席接受",
+     "timeline.closed": "结案",
+     "timeline.handle": "处理时长",
+     "timeline.not_yet": "尚未发生",
+     "timeline.queued": "入队",
+     "timeline.requested": "请求转人工",
+     "timeline.wait": "等待时长"
+    }
+   }
+  }
+ ]
+}
